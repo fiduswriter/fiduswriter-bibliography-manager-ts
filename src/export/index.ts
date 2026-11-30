@@ -1,38 +1,55 @@
 import {BibLatexExporter, CSLExporter} from "bibliojson"
-import {Dialog} from "fwtoolkit"
+import {Dialog, ExportFormatRegistry} from "fwtoolkit"
 import type {DialogButtonSpec} from "fwtoolkit/dialog"
+import type {ExportFormat} from "fwtoolkit"
 import type {BibDBCollection, BibDBEntry} from "../types/biblio.js"
 
 /** Formats that bibliojson can export a bibliography to. */
 export type BibExportFormat = "bibliojson" | "biblatex" | "csl_json"
 
-interface BibExportFormatInfo {
+interface BibExportContext {
+    bibDB: BibDBCollection
+    pks: number[]
+}
+
+interface BibExportFormatInfo extends ExportFormat<BibExportContext> {
     id: BibExportFormat
-    label: string
     filename: string
     mimeType: string
 }
 
-export const BIB_EXPORT_FORMATS: BibExportFormatInfo[] = [
+const BIB_EXPORT_FORMAT_DESCRIPTORS: BibExportFormatInfo[] = [
     {
         id: "bibliojson",
         label: gettext("BiblioJSON"),
         filename: "bibliography.json",
-        mimeType: "application/json"
+        mimeType: "application/json",
+        action: ({bibDB, pks}) => exportBibFile(bibDB, pks, "bibliojson")
     },
     {
         id: "biblatex",
         label: gettext("BibLaTeX"),
         filename: "bibliography.bib",
-        mimeType: "application/x-bibtex"
+        mimeType: "application/x-bibtex",
+        action: ({bibDB, pks}) => exportBibFile(bibDB, pks, "biblatex")
     },
     {
         id: "csl_json",
         label: gettext("CSL JSON"),
         filename: "bibliography-csl.json",
-        mimeType: "application/json"
+        mimeType: "application/json",
+        action: ({bibDB, pks}) => exportBibFile(bibDB, pks, "csl_json")
     }
 ]
+
+/** The bibliography manager owns eligibility, serialization and file delivery. */
+const BIB_EXPORT_REGISTRY = new ExportFormatRegistry<BibExportContext>(
+    BIB_EXPORT_FORMAT_DESCRIPTORS
+)
+
+/** Keep the existing public metadata list backed by the registry's descriptors. */
+export const BIB_EXPORT_FORMATS =
+    BIB_EXPORT_REGISTRY.list() as BibExportFormatInfo[]
 
 function exportFormatInfo(format: BibExportFormat): BibExportFormatInfo {
     return (
@@ -63,7 +80,9 @@ async function saveContents(
 
 /** Convert the client-side db (keyed by server id) to the string-keyed db the
  * bibliojson exporters expect. */
-function toExporterDB(db: Record<number, BibDBEntry>): Record<string, BibDBEntry> {
+function toExporterDB(
+    db: Record<number, BibDBEntry>
+): Record<string, BibDBEntry> {
     const out: Record<string, BibDBEntry> = {}
     Object.entries(db).forEach(([id, entry]) => {
         out[String(id)] = entry
@@ -137,21 +156,29 @@ export function exportBibFile(
 ): Promise<void> {
     const info = exportFormatInfo(format)
     const contents = serializeBibDB(bibDB.db, pks, format)
-    return saveContents(contents, info.filename, info.mimeType).catch((error) => {
-        console.error(`Could not export the bibliography to ${info.filename}:`, error)
+    return saveContents(contents, info.filename, info.mimeType).catch(error => {
+        console.error(
+            `Could not export the bibliography to ${info.filename}:`,
+            error
+        )
     })
 }
 
 /** Open a dialog letting the user choose an export format for the selected
  * bibliography entries. */
-export function exportBibFileDialog(bibDB: BibDBCollection, pks: number[]): void {
-    const options = BIB_EXPORT_FORMATS.map(info => {
-        const checked = info.id === "bibliojson" ? "checked" : ""
-        return `<label class="fw-checkable-label">
+export function exportBibFileDialog(
+    bibDB: BibDBCollection,
+    pks: number[]
+): void {
+    const options = BIB_EXPORT_REGISTRY.list()
+        .map(info => {
+            const checked = info.id === "bibliojson" ? "checked" : ""
+            return `<label class="fw-checkable-label">
             <input type="radio" name="bib-export-format" value="${info.id}" ${checked} />
             <span>${info.label}</span>
         </label>`
-    }).join("")
+        })
+        .join("")
 
     const buttons: DialogButtonSpec[] = [
         {
@@ -161,8 +188,12 @@ export function exportBibFileDialog(bibDB: BibDBCollection, pks: number[]): void
                 const selected = document.querySelector<HTMLInputElement>(
                     'input[name="bib-export-format"]:checked'
                 )
-                const format = (selected?.value || "bibliojson") as BibExportFormat
-                exportBibFile(bibDB, pks, format)
+                const format =
+                    BIB_EXPORT_REGISTRY.get(selected?.value || "bibliojson") ||
+                    BIB_EXPORT_REGISTRY.get("biblatex")
+                if (format) {
+                    void format.action({bibDB, pks})
+                }
                 dialog.close()
             }
         },

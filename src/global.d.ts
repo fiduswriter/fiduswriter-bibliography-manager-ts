@@ -1,23 +1,5 @@
 // Ambient declarations for dependencies without bundled types.
 
-declare module "tokenfield" {
-    export interface TokenFieldItem {
-        id: number
-        name: string
-    }
-
-    export interface TokenFieldOptions {
-        el: HTMLInputElement
-        setItems?: TokenFieldItem[]
-        keys?: Record<number, string>
-    }
-
-    export default class TokenField {
-        constructor(options: TokenFieldOptions)
-        getItems(): TokenFieldItem[]
-    }
-}
-
 declare module "fix-utf8" {
     function fixUTF8(str: string): string
     export default fixUTF8

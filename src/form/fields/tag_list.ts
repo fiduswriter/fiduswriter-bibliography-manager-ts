@@ -1,9 +1,9 @@
-import TokenField from "tokenfield"
+import {TokenInput} from "fwtoolkit"
 
 export class TagListForm {
     dom: HTMLElement
     initialValue: string[]
-    tokenInput!: TokenField
+    tokenInput!: TokenInput
 
     constructor(dom: HTMLElement, initialValue: string[] = []) {
         this.dom = dom
@@ -11,27 +11,36 @@ export class TagListForm {
     }
 
     init(): void {
-        this.dom.innerHTML = '<input class="tags" type="text">'
-        this.tokenInput = new TokenField({
-            el: this.dom.querySelector(".tags") as HTMLInputElement,
-            setItems: this.initialValue.map((key, index) => {
-                return {id: index, name: key}
-            }),
-            keys: {
-                188: "delimiter"
-            }
+        let nextTokenId = 0
+        this.tokenInput = new TokenInput({
+            dom: this.dom,
+            value: this.initialValue.map(label => ({
+                id: `keyword-${++nextTokenId}`,
+                label
+            })),
+            label: gettext("Keywords"),
+            placeholder: gettext("Add a keyword"),
+            hint: gettext(
+                "Press Enter or comma to add a keyword. Paste a list to add several."
+            ),
+            separators: [",", ";", "\n"],
+            createToken: label => ({
+                id: `keyword-${++nextTokenId}`,
+                label
+            })
         })
     }
 
     get value(): string[] | false {
-        const formValue = this.tokenInput.getItems().map(item => {
-            return item.name
-        })
-        // If the form has not been filled out, don't consider this form
+        const formValue = this.tokenInput.getValue().map(token => token.label)
         return formValue.length > 0 ? formValue : false
     }
 
     check(): boolean {
         return true
+    }
+
+    destroy(): void {
+        this.tokenInput?.destroy()
     }
 }

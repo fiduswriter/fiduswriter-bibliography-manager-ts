@@ -2,7 +2,3 @@
  * Bibliography-manager-specific custom properties — load after
  * fwtoolkit/css/colors.css.
  */
-
-:root {
-    --tokenfield-color: #555555;
-}

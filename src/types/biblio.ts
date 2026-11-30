@@ -131,6 +131,7 @@ export interface FieldForm {
     init(): void
     readonly value: unknown
     check(): boolean
+    destroy?(): void
 }
 
 /** Constructor signature for a class that implements `FieldForm`. */
@@ -185,9 +186,7 @@ export interface BibliographyApi {
         tmpDB: Record<number, BibDBEntry>,
         isNew: boolean
     ): Promise<SaveBibEntriesResponse>
-    saveCategories(
-        cats: SaveCategoriesRequest
-    ): Promise<SaveCategoriesResponse>
+    saveCategories(cats: SaveCategoriesRequest): Promise<SaveCategoriesResponse>
     deleteCategory(ids: number[]): Promise<Response>
     deleteBibEntries(ids: number[]): Promise<Response>
 }

@@ -1,10 +1,5 @@
 import {BibFieldTypes, BibTypes} from "bibliojson"
-import {
-    Dialog,
-    DialogTabs,
-    InfoRow,
-    addAlert
-} from "fwtoolkit"
+import {Dialog, DialogTabs, InfoRow, addAlert} from "fwtoolkit"
 import type {DialogButtonSpec} from "fwtoolkit/dialog"
 import {dateToYear, litToText, nameToText} from "../tools.js"
 import type {
@@ -155,11 +150,11 @@ export class BibEntryForm {
                     bibTypes: BibTypes,
                     hasCats
                 }),
-                buttons
+                buttons,
+                onClose: () => this.destroyFields()
             })
 
             this.dialog.open()
-
             this.dialogTabs = new DialogTabs(
                 [
                     {
@@ -185,7 +180,9 @@ export class BibEntryForm {
                 {containerId: "bib-dialog-tabs"}
             )
             this.dialogTabs!.bind(
-                this.dialog.dialogEl.querySelector("#bib-dialog-tabs") as HTMLElement
+                this.dialog.dialogEl.querySelector(
+                    "#bib-dialog-tabs"
+                ) as HTMLElement
             )
 
             const entryKeyInput = document.getElementById(
@@ -211,8 +208,9 @@ export class BibEntryForm {
                 })
             }
 
-            ;(document.getElementById("select-bibtype") as HTMLElement)
-                .addEventListener("change", () => resolve(this.changeBibType()))
+            ;(
+                document.getElementById("select-bibtype") as HTMLElement
+            ).addEventListener("change", () => resolve(this.changeBibType()))
         })
     }
 
@@ -241,6 +239,10 @@ export class BibEntryForm {
             fieldHandler.init()
             this.fields[fieldName] = fieldHandler
         }
+    }
+
+    destroyFields(): void {
+        Object.values(this.fields).forEach(field => field.destroy?.())
     }
 
     createForm(): Promise<IdTranslation[] | void> {
@@ -285,6 +287,7 @@ export class BibEntryForm {
         this.currentValues.cats = formValue.cats as number[]
         this.currentValues.bib_type = formValue.bib_type
         // Reset fields and close dialog.
+        this.destroyFields()
         this.fields = {}
         this.dialog!.close()
         return this.createForm()
@@ -295,15 +298,13 @@ export class BibEntryForm {
         // key so far.
         let entryKey = ""
         if (bibItem.fields.author) {
-            entryKey += nameToText(bibItem.fields.author as NameDictObject[]).replace(
-                /\s|,|=|;|:|\{|}/g,
-                ""
-            )
+            entryKey += nameToText(
+                bibItem.fields.author as NameDictObject[]
+            ).replace(/\s|,|=|;|:|\{|}/g, "")
         } else if (bibItem.fields.editor) {
-            entryKey += nameToText(bibItem.fields.editor as NameDictObject[]).replace(
-                /\s|,|=|;|:|\{|}/g,
-                ""
-            )
+            entryKey += nameToText(
+                bibItem.fields.editor as NameDictObject[]
+            ).replace(/\s|,|=|;|:|\{|}/g, "")
         }
         if (bibItem.fields.date) {
             entryKey += (bibItem.fields.date as string)
@@ -319,7 +320,9 @@ export class BibEntryForm {
         if (!this.entryKeyAutoGenerate) {
             return
         }
-        const input = document.getElementById("entry-key") as HTMLInputElement | null
+        const input = document.getElementById(
+            "entry-key"
+        ) as HTMLInputElement | null
         if (!input) {
             return
         }
@@ -389,7 +392,9 @@ export class BibEntryForm {
     }
 
     checkEntryKey(): void {
-        const input = document.getElementById("entry-key") as HTMLInputElement | null
+        const input = document.getElementById(
+            "entry-key"
+        ) as HTMLInputElement | null
         const warningEl = document.getElementById("entry-key-warning")
         if (!input || !warningEl) {
             return
@@ -423,13 +428,16 @@ export class BibEntryForm {
     }
 
     get value(): FormValue {
-        const entryKeyInput = document.querySelector("#entry-key") as HTMLInputElement | null
+        const entryKeyInput = document.querySelector(
+            "#entry-key"
+        ) as HTMLInputElement | null
         const entryKey = entryKeyInput
             ? entryKeyInput.value.trim()
             : this.currentValues.entry_key
         const returnObj: FormValue = {
-            bib_type: (document.querySelector("#select-bibtype") as HTMLSelectElement)
-                .value,
+            bib_type: (
+                document.querySelector("#select-bibtype") as HTMLSelectElement
+            ).value,
             cats: this.catsForm ? this.catsForm.value : [],
             entry_key: entryKey,
             fields: {}

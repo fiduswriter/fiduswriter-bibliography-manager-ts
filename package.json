@@ -86,11 +86,10 @@
         "@fiduswriter/document": "^0.3.39",
         "bibliojson": "^4.1.0",
         "fix-utf8": "2.0.3",
-        "fwtoolkit": "^0.2.31",
+        "fwtoolkit": "^1.0.0",
         "prosemirror-commands": "^1.7.2",
         "prosemirror-model": "^1.25.12",
-        "simple-datatables": "^10.3.0",
-        "tokenfield": "^1.5.2"
+        "simple-datatables": "^10.3.0"
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",
@@ -100,7 +99,6 @@
         "@typescript/native": "npm:typescript@^7.0.2",
         "esbuild": "^0.28.2",
         "eslint": "^10.12.0",
-        "events": "^3.3.0",
         "gettext-parser": "^10.0.0",
         "globals": "^17.0.0",
         "happy-dom": "^21.0.0",
@@ -116,6 +114,7 @@
         "css": {
             "fwtoolkit": [
                 "colors.css",
+                "tokens.css",
                 "forms.css",
                 "text.css",
                 "buttons.css",

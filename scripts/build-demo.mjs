@@ -8,23 +8,6 @@ const root = join(__dirname, "..")
 
 const demoDir = join(root, "demo")
 
-// The `tokenfield` package ships an ESM entry (lib/tokenfield.js) that imports
-// the Node built-in `events`, which is not available in browsers. Bundle the
-// ESM source and polyfill `events` with the browser-compatible `events` package
-// instead of relying on tokenfield's pre-bundled web build (whose UMD export
-// does not interop cleanly with esbuild).
-const tokenfieldBrowserPlugin = {
-    name: "tokenfield-browser",
-    setup(build) {
-        build.onResolve({filter: /^tokenfield$/}, () => ({
-            path: join(root, "node_modules", "tokenfield", "lib", "tokenfield.js")
-        }))
-        build.onResolve({filter: /^events$/}, () => ({
-            path: join(root, "node_modules", "events", "events.js")
-        }))
-    }
-}
-
 async function bundleDemo() {
     // Main demo entry. The bibliography importer spawns a web worker via
     // `new Worker(new URL("./workers/bibliography_import_worker.js", import.meta.url))`.
@@ -39,7 +22,6 @@ async function bundleDemo() {
         outfile: join(demoDir, "bundle.js"),
         sourcemap: true,
         logLevel: "info",
-        plugins: [tokenfieldBrowserPlugin],
         loader: {".json": "json"}
     })
 
@@ -47,7 +29,13 @@ async function bundleDemo() {
     await build({
         entryPoints: [
             {
-                in: join(root, "src", "import", "workers", "bibliography_import_worker.ts"),
+                in: join(
+                    root,
+                    "src",
+                    "import",
+                    "workers",
+                    "bibliography_import_worker.ts"
+                ),
                 out: "bibliography_import_worker"
             }
         ],
@@ -68,13 +56,22 @@ function copyCSS() {
 
     cpSync(join(root, "css", "colors.css"), join(cssDir, "colors.css"))
     cpSync(join(root, "css", "forms.css"), join(cssDir, "forms.css"))
-    cpSync(join(root, "css", "bibliography.css"), join(cssDir, "bibliography.css"))
+    cpSync(
+        join(root, "css", "bibliography.css"),
+        join(cssDir, "bibliography.css")
+    )
     cpSync(
         join(root, "node_modules", "fwtoolkit", "css", "fwtoolkit.css"),
         join(cssDir, "fwtoolkit.css")
     )
     cpSync(
-        join(root, "node_modules", "prosemirror-view", "style", "prosemirror.css"),
+        join(
+            root,
+            "node_modules",
+            "prosemirror-view",
+            "style",
+            "prosemirror.css"
+        ),
         join(cssDir, "prosemirror.css")
     )
     cpSync(join(root, "logo.svg"), join(demoDir, "logo.svg"))

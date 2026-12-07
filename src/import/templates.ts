@@ -1,7 +1,8 @@
 /** a template for the bibliography file import dialog */
 export const importBibFileTemplate = (): string =>
     `<form id="import-bib-form" method="post" enctype="multipart/form-data" class="ajax-upload">
-        <input type="file" id="bib-uploader" name="bib" required />
+        <input type="file" id="bib-uploader" name="bib"
+            accept=".bib,.biblatex,.json,.ris,.enw,.nbib,.xml,.odt,.docx,.txt" required />
         <span id="import-bib-btn" class="fw-button fw-light fw-large">
             ${gettext("Select a file")}
         </span>

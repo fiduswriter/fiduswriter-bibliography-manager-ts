@@ -150,6 +150,7 @@ export class BibEntryForm {
                     bibTypes: BibTypes,
                     hasCats
                 }),
+                buttonsTop: true,
                 buttons,
                 onClose: () => this.destroyFields()
             })

@@ -172,9 +172,7 @@ Modal header
     min-height: 1em;
 }
 
-.fw-data-table-title .bib-entry-key {
-    display: block;
-    font-size: 0.8em;
-    color: var(--cs-light-text-secondary);
-    margin-top: 2px;
+.bib-entry-key {
+    font-size: 0.9em;
+    color: var(--cs-5-text);
 }

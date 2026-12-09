@@ -112,12 +112,14 @@ export class BibliographyOverview {
         const contentsEl = this.dom as HTMLElement
         contentsEl.innerHTML = ""
 
+        // The id column is always hidden, the checkbox column only on narrow
+        // screens and the source type on very narrow ones.
         const hiddenCols: number[] = [0]
 
         if (window.innerWidth < 500) {
             hiddenCols.push(1)
             if (window.innerWidth < 450) {
-                hiddenCols.push(3)
+                hiddenCols.push(4)
             }
         }
 
@@ -139,7 +141,7 @@ export class BibliographyOverview {
                     hidden: true
                 },
                 {
-                    select: 6,
+                    select: 7,
                     sortable: false
                 },
                 {
@@ -152,6 +154,14 @@ export class BibliographyOverview {
             checkboxColumn: 1,
             bulkMenu: bulkMenuModel() as unknown as ContentMenuInit,
             bulkMenuPage: this as Record<string, unknown>,
+            sortOptions: [
+                {column: 2, label: gettext("Title")},
+                {column: 3, label: gettext("Shortcode")},
+                {column: 4, label: gettext("Sourcetype")},
+                {column: 5, label: gettext("Author")},
+                {column: 6, label: gettext("Published")}
+            ],
+            sortStorageKey: "fw-bibliography-overview-sort",
             searchable: true,
             scrollY: `${Math.max(window.innerHeight - 360, 100)}px`,
             tabIndex: 1,
@@ -163,6 +173,7 @@ export class BibliographyOverview {
                 "",
                 "",
                 gettext("Title"),
+                gettext("Shortcode"),
                 gettext("Sourcetype"),
                 gettext("Author"),
                 gettext("Published"),
@@ -290,8 +301,8 @@ export class BibliographyOverview {
                 <span class="edit-bib fw-link-text fw-searchable" data-id="${id}">
                     ${(bibInfo.fields.title as NodeArray | undefined)?.length ? escapeText(litToText(bibInfo.fields.title as NodeArray)) : gettext("Untitled")}
                 </span>
-                ${bibInfo.entry_key ? `<small class="bib-entry-key">${escapeText(bibInfo.entry_key)}</small>` : ""}
             </span>`, // title
+            `<span class="bib-entry-key">${escapeText(bibInfo.entry_key || "")}</span>`, // shortcode
             getBibTypeTitle(bibInfo.bib_type), // sourcetype
             bibauthors ? nameToText(bibauthors as NameDictObject[]) : "", // author
             `<span class="fw-date">${bibInfo.fields.date ? (bibInfo.fields.date as string).replace("/", " ") : ""}</span>`, // published,

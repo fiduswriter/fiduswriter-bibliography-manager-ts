@@ -12,33 +12,55 @@
 }
 
 /* -----------------------------------------------------------------
+ * Single-column floating-label layout (screen 22)
+ * ----------------------------------------------------------------- */
+.bib-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.bib-fields:empty {
+    display: none;
+}
+
+/* -----------------------------------------------------------------
  * Bibliography entry field error state
  * ----------------------------------------------------------------- */
-.fw-entry-field.fw-fomt-error input[type="text"],
-.fw-entry-field.fw-fomt-error input[type="number"] {
+.fw-floating-field.fw-fomt-error input[type="text"],
+.fw-floating-field.fw-fomt-error input[type="number"],
+.fw-floating-field.fw-fomt-error .ProseMirror {
     background-color: var(--input-error-background-color);
 }
 
-.fw-entry-field input[type="checkbox"] {
+.fw-floating-field input[type="checkbox"] {
     margin-top: 12px;
 }
 
-.fw-entry-field .selection-list {
+.fw-floating-field .selection-list {
     position: relative;
 }
 
-.fw-entry-field .fw-type-switch-input-inner select {
+.fw-floating-field .fw-type-switch-input-inner select {
     width: 100%;
 }
 
-.fw-entry-field .fw-select-arrow {
+.fw-floating-field .fw-select-arrow {
     position: absolute;
     top: 14px;
     right: 16px;
     pointer-events: none;
 }
 
-/* InfoRow already labels the field. */
-.fw-entry-field .fw-token-input-label {
+/* The floating label already names the field. */
+.fw-floating-field .fw-token-input-label {
     display: none;
+}
+
+/* The floating label rests inside the empty field; ProseMirror-based
+   fields must not add extra top padding that would misalign it. */
+.fw-floating-field.field-f_title .ProseMirror,
+.fw-floating-field.field-f_booktitle .ProseMirror {
+    min-height: var(--fw-control-height-sm);
 }

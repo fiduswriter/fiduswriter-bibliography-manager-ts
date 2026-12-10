@@ -1,5 +1,11 @@
 import {BibFieldTypes, BibTypes} from "bibliojson"
-import {Dialog, DialogTabs, InfoRow, addAlert} from "fwtoolkit"
+import {
+    Dialog,
+    DialogTabs,
+    addAlert,
+    escapeText,
+    initFloatingLabels
+} from "fwtoolkit"
 import type {DialogButtonSpec} from "fwtoolkit/dialog"
 import {dateToYear, litToText, nameToText} from "../tools.js"
 import type {
@@ -222,13 +228,15 @@ export class BibEntryForm {
             this.currentValues.bib_type || null
         )
 
-        const row = new InfoRow({
-            label: fieldTitleText,
-            helpText: BibFieldHelp[fieldName],
-            fieldClass: fieldName
-        })
-        dom.insertAdjacentHTML("beforeend", row.html())
-        const fieldDOM = dom.lastChild!.lastChild as HTMLElement
+        // The floating label replaces the old InfoRow header: it rests
+        // inside the field until the field is filled or focused.
+        dom.insertAdjacentHTML(
+            "beforeend",
+            `<div class="fw-floating-field field-${fieldName}"><label>${escapeText(
+                fieldTitleText
+            )}</label></div>`
+        )
+        const fieldDOM = dom.lastElementChild as HTMLElement
         const FieldClass = FIELD_FORMS[fieldType.type]
         if (FieldClass) {
             const fieldHandler = new FieldClass(
@@ -277,7 +285,11 @@ export class BibEntryForm {
                 this.catsForm.init()
             }
         }
-        return dialogPromise
+        return dialogPromise.then(() => {
+            if (this.dialog) {
+                initFloatingLabels(this.dialog.dialogEl)
+            }
+        })
     }
 
     changeBibType(): Promise<IdTranslation[] | void> {

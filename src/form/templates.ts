@@ -3,22 +3,21 @@ import {DialogTabs} from "fwtoolkit"
 import {BibTypes} from "bibliojson"
 import {getAllTypeTitles} from "./strings.js"
 
+/* Design 5 (screen 22): a single column of floating-label fields — the
+   label sits inside the field as a placeholder and floats to the top once
+   the field is filled or focused. */
 const requiredFieldsTemplate = (): string =>
-    `<table class="fw-dialog-table"><tbody id="eo-fields"></tbody></table>
-    <table class="fw-dialog-table"><tbody id="req-fields"></tbody></table>`
+    `<div class="bib-fields" id="eo-fields"></div>
+    <div class="bib-fields" id="req-fields"></div>`
 
 const optionalFieldsTemplate = (): string =>
-    `<table class="fw-dialog-table"><tbody id="opt-fields"></tbody></table>`
+    `<div class="bib-fields" id="opt-fields"></div>`
 
 const categoriesTemplate = (): string =>
-    `<table class="fw-dialog-table">
-        <tbody>
-            <tr>
-                <th><h4 class="fw-tablerow-title">${gettext("Categories")}</h4></th>
-                <td id="categories-field"></td>
-            </tr>
-        </tbody>
-    </table>`
+    `<div class="fw-floating-field bib-categories">
+        <label>${gettext("Categories")}</label>
+        <div id="categories-field"></div>
+    </div>`
 
 export const bibDialog = ({
     bib_type,

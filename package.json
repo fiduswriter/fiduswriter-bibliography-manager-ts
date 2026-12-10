@@ -86,7 +86,7 @@
         "@fiduswriter/document": "^0.3.44",
         "bibliojson": "^4.1.0",
         "fix-utf8": "2.0.3",
-        "fwtoolkit": "^1.1.2",
+        "fwtoolkit": "^1.1.5",
         "prosemirror-commands": "^1.7.2",
         "prosemirror-model": "^1.25.12",
         "simple-datatables": "^10.3.0"

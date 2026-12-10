@@ -1,0 +1,121 @@
+/*
+ * Bibliography-manager-specific form overrides — load after
+ * fwtoolkit/css/forms.css.
+ */
+
+/* -----------------------------------------------------------------
+ * Upload image input
+ * ----------------------------------------------------------------- */
+#uploadimage input.entry-form,
+#uploadimage input.fw-input {
+    width: 486px;
+}
+
+/* -----------------------------------------------------------------
+ * Single-column floating-label layout (screen 22)
+ * ----------------------------------------------------------------- */
+.bib-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.bib-fields:empty {
+    display: none;
+}
+
+/* -----------------------------------------------------------------
+ * Bibliography entry field error state
+ * ----------------------------------------------------------------- */
+.fw-floating-field .fw-fomt-error input[type="text"],
+.fw-floating-field .fw-fomt-error input[type="number"],
+.fw-floating-field .fw-fomt-error .ProseMirror {
+    background-color: var(--input-error-background-color);
+}
+
+.fw-floating-field input[type="checkbox"] {
+    margin-top: 12px;
+}
+
+.fw-floating-field .selection-list {
+    position: relative;
+}
+
+.fw-floating-field .fw-type-switch-input-inner select {
+    width: 100%;
+}
+
+.fw-floating-field .fw-select-arrow {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    pointer-events: none;
+}
+
+/* The floating label already names the field. */
+.fw-floating-field .fw-token-input-label {
+    display: none;
+}
+
+/* List fields (authors, editors, keywords, ...) hold a group of sub-fields,
+   so their label always floats above instead of resting inside a single
+   input. The wrapper's top padding carries the label, so it pins to the
+   padding band rather than the field row. */
+.fw-floating-field.fw-label-top > label {
+    top: 2px;
+    font-size: var(--fw-font-size-xs);
+    font-weight: var(--fw-font-weight-normal);
+    color: var(--fw-text-muted);
+    background-color: var(--fw-surface);
+}
+
+/* The select arrow sits on the inline select inside a type switch, not at
+   the far edge of the full-width field wrapper. */
+.fw-floating-field .fw-type-switch-input-inner {
+    position: relative;
+}
+
+.fw-floating-field .fw-type-switch-input-inner .fw-select-arrow {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.fw-floating-field .fw-type-switch-input-inner select {
+    appearance: none;
+    padding-right: 28px;
+}
+
+/* The source-type select in the dialog header: shrink-wrap the container so
+   the caret stays on the select instead of landing past its right edge. */
+.bib-dialog-header .fw-select-container select {
+    width: auto;
+    min-width: 240px;
+    padding-right: 32px;
+}
+
+.bib-dialog-header .fw-select-container .fw-select-arrow {
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+}
+
+/* The visible box is the ProseMirror field itself now; the literal node is
+   plain content inside it (the rules in bibliography.css that paint
+   div.literal/pre.long-literal as the field box predate the floating-field
+   layout). */
+.fw-floating-field div.literal,
+.fw-floating-field pre.long-literal {
+    padding: 0;
+    min-height: 0;
+    background-color: transparent;
+    color: inherit;
+}
+
+#bib-dialog .fw-floating-field .ProseMirror-focused div.literal,
+#bib-dialog .fw-floating-field .ProseMirror-focused pre.long-literal {
+    background-color: transparent;
+}

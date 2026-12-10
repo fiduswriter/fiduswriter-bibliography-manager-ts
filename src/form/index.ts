@@ -232,13 +232,24 @@ export class BibEntryForm {
         // inside the field until the field is filled or focused. The field
         // itself renders into an inner content div — several field types
         // overwrite their container's innerHTML, which would destroy a
-        // directly rendered label. List fields hold a group of sub-fields
-        // rather than a single input, so their label stays on top.
-        const isList = fieldType.type.startsWith("l_")
+        // directly rendered label. Only true single-input fields get the
+        // inside-resting label; type switches (language/key) and list fields
+        // (authors, editors, keywords, ...) hold groups of controls, so
+        // their label stays on top.
+        const SINGLE_CONTROL_TYPES = [
+            "f_date",
+            "f_integer",
+            "f_literal",
+            "f_long_literal",
+            "f_title",
+            "f_uri",
+            "f_verbatim"
+        ]
+        const labelTop = !SINGLE_CONTROL_TYPES.includes(fieldType.type)
         dom.insertAdjacentHTML(
             "beforeend",
             `<div class="fw-floating-field field-${fieldName}${
-                isList ? " fw-label-top" : ""
+                labelTop ? " fw-label-top" : ""
             }"><label>${escapeText(
                 fieldTitleText
             )}</label><div class="field-content"></div></div>`

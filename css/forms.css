@@ -60,9 +60,10 @@
 
 /* List fields (authors, editors, keywords, ...) hold a group of sub-fields,
    so their label always floats above instead of resting inside a single
-   input. */
+   input. The wrapper's top padding carries the label, so it pins to the
+   padding band rather than the field row. */
 .fw-floating-field.fw-label-top > label {
-    top: 14px;
+    top: 2px;
     font-size: var(--fw-font-size-xs);
     font-weight: var(--fw-font-weight-normal);
     color: var(--fw-text-muted);

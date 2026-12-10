@@ -28,9 +28,9 @@
 /* -----------------------------------------------------------------
  * Bibliography entry field error state
  * ----------------------------------------------------------------- */
-.fw-floating-field.fw-fomt-error input[type="text"],
-.fw-floating-field.fw-fomt-error input[type="number"],
-.fw-floating-field.fw-fomt-error .ProseMirror {
+.fw-floating-field .fw-fomt-error input[type="text"],
+.fw-floating-field .fw-fomt-error input[type="number"],
+.fw-floating-field .fw-fomt-error .ProseMirror {
     background-color: var(--input-error-background-color);
 }
 
@@ -58,9 +58,49 @@
     display: none;
 }
 
-/* The floating label rests inside the empty field; ProseMirror-based
-   fields must not add extra top padding that would misalign it. */
-.fw-floating-field.field-f_title .ProseMirror,
-.fw-floating-field.field-f_booktitle .ProseMirror {
-    min-height: var(--fw-control-height-sm);
+/* List fields (authors, editors, keywords, ...) hold a group of sub-fields,
+   so their label always floats above instead of resting inside a single
+   input. */
+.fw-floating-field.fw-label-top > label {
+    top: 14px;
+    font-size: var(--fw-font-size-xs);
+    font-weight: var(--fw-font-weight-normal);
+    color: var(--fw-text-muted);
+    background-color: var(--fw-surface);
+}
+
+/* The select arrow sits on the inline select inside a type switch, not at
+   the far edge of the full-width field wrapper. */
+.fw-floating-field .fw-type-switch-input-inner {
+    position: relative;
+}
+
+.fw-floating-field .fw-type-switch-input-inner .fw-select-arrow {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.fw-floating-field .fw-type-switch-input-inner select {
+    appearance: none;
+    padding-right: 28px;
+}
+
+/* The visible box is the ProseMirror field itself now; the literal node is
+   plain content inside it (the rules in bibliography.css that paint
+   div.literal/pre.long-literal as the field box predate the floating-field
+   layout). */
+.fw-floating-field div.literal,
+.fw-floating-field pre.long-literal {
+    padding: 0;
+    min-height: 0;
+    background-color: transparent;
+    color: inherit;
+}
+
+#bib-dialog .fw-floating-field .ProseMirror-focused div.literal,
+#bib-dialog .fw-floating-field .ProseMirror-focused pre.long-literal {
+    background-color: transparent;
 }

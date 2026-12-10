@@ -87,6 +87,7 @@ export class BibliographyOverview {
         this.dom.innerHTML = bibliographyOverviewTemplate()
         ensureCSS([
             staticUrl("css/bibliography/bibliography.css"),
+            staticUrl("css/bibliography/forms.css"),
             staticUrl("css/prosemirror.css"),
             staticUrl("css/fwtoolkit/inline_tools.css")
         ])

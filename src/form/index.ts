@@ -229,14 +229,24 @@ export class BibEntryForm {
         )
 
         // The floating label replaces the old InfoRow header: it rests
-        // inside the field until the field is filled or focused.
+        // inside the field until the field is filled or focused. The field
+        // itself renders into an inner content div — several field types
+        // overwrite their container's innerHTML, which would destroy a
+        // directly rendered label. List fields hold a group of sub-fields
+        // rather than a single input, so their label stays on top.
+        const isList = fieldType.type.startsWith("l_")
         dom.insertAdjacentHTML(
             "beforeend",
-            `<div class="fw-floating-field field-${fieldName}"><label>${escapeText(
+            `<div class="fw-floating-field field-${fieldName}${
+                isList ? " fw-label-top" : ""
+            }"><label>${escapeText(
                 fieldTitleText
-            )}</label></div>`
+            )}</label><div class="field-content"></div></div>`
         )
-        const fieldDOM = dom.lastElementChild as HTMLElement
+        const wrapper = dom.lastElementChild as HTMLElement
+        const fieldDOM = wrapper.querySelector(
+            ".field-content"
+        ) as HTMLElement
         const FieldClass = FIELD_FORMS[fieldType.type]
         if (FieldClass) {
             const fieldHandler = new FieldClass(
@@ -284,12 +294,14 @@ export class BibEntryForm {
                 )
                 this.catsForm.init()
             }
-        }
-        return dialogPromise.then(() => {
+            // The dialog renders synchronously in addDialogToDOM(); mark the
+            // pre-filled floating fields now (dialogPromise only settles when
+            // the dialog closes).
             if (this.dialog) {
                 initFloatingLabels(this.dialog.dialogEl)
             }
-        })
+        }
+        return dialogPromise
     }
 
     changeBibType(): Promise<IdTranslation[] | void> {

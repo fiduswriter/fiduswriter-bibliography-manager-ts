@@ -4,9 +4,17 @@
 #
 msgid ""
 msgstr ""
-"Language: cs\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: cs\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgid "Add"
+msgstr "Přidat\""
+
+msgid "Add a keyword"
+msgstr ""
+
+msgid "Add category"
+msgstr ""
 
 msgid "All categories"
 msgstr "Všechny kategorie"
@@ -43,6 +51,9 @@ msgstr "Citační klíč"
 
 msgid "Confirm deletion"
 msgstr "Potvrďte smazání"
+
+msgid "Could not add the category"
+msgstr ""
 
 msgid "Could not obtain bibliography data"
 msgstr "Nepodařilo se získat bibliografická data"
@@ -119,6 +130,9 @@ msgstr "Importujte bibliografii"
 msgid "Import bibliography"
 msgstr "Importovat bibliografii"
 
+msgid "Keywords"
+msgstr "Klíčová slova"
+
 msgid "Last name"
 msgstr "Příjmení"
 
@@ -152,6 +166,9 @@ msgstr "Předpona"
 msgid "Prefix used"
 msgstr "Použitá předpona"
 
+msgid "Press Enter or comma to add a keyword. Paste a list to add several."
+msgstr ""
+
 msgid "Published"
 msgstr "Publikováno"
 
@@ -176,6 +193,9 @@ msgstr "Vyberte soubor"
 msgid "Select source type"
 msgstr "Vyberte typ zdroje"
 
+msgid "Shortcode"
+msgstr ""
+
 msgid "Single value"
 msgstr "Jediná hodnota"
 
@@ -197,12 +217,8 @@ msgstr "Dolní index₊"
 msgid "Suffix"
 msgstr "Přípona"
 
-msgid ""
-"Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote "
-"Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
-msgstr ""
-"Podporované formáty: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote "
-"Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citace, DOCX citace"
+msgid "Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
+msgstr "Podporované formáty: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citace, DOCX citace"
 
 msgid "Supscript²"
 msgstr "Horní index²"
@@ -242,3 +258,4 @@ msgstr "Upozornění: Tento klíč je již ve vaší knihovně použit."
 
 msgid "You are currently offline. Please try again when you are back online."
 msgstr "Momentálně jste offline. Zkuste to znovu, až budete opět online."
+

@@ -4,16 +4,23 @@
 #
 msgid ""
 msgstr ""
-"Language: fr\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgid "Add"
+msgstr "Ajouter\""
+
+msgid "Add a keyword"
+msgstr ""
+
+msgid "Add category"
+msgstr ""
 
 msgid "All categories"
 msgstr "Toutes les catégories"
 
 msgid "An error occured while reading a bibliography entry"
-msgstr ""
-"Une erreur s'est produite lors de la lecture d'une entrée de bibliographie"
+msgstr "Une erreur s'est produite lors de la lecture d'une entrée de bibliographie"
 
 msgid "and"
 msgstr "et"
@@ -44,6 +51,9 @@ msgstr "Clé de citation"
 
 msgid "Confirm deletion"
 msgstr "Confirmer la suppression"
+
+msgid "Could not add the category"
+msgstr ""
 
 msgid "Could not obtain bibliography data"
 msgstr "Impossible d'obtenir des données bibliographiques"
@@ -97,9 +107,7 @@ msgid "Export selected bibliography entries."
 msgstr "Exportez les entrées de bibliographie sélectionnées."
 
 msgid "Field cannot not be saved. Fidus Writer does not support the field."
-msgstr ""
-"Le champ ne peut pas être enregistré. Fidus Writer ne prend pas en charge le"
-" champ."
+msgstr "Le champ ne peut pas être enregistré. Fidus Writer ne prend pas en charge le champ."
 
 msgid "Field does not contain a valid EDTF string."
 msgstr "Le champ ne contient pas de chaîne EDTF valide."
@@ -122,13 +130,14 @@ msgstr "Importer une bibliographie"
 msgid "Import bibliography"
 msgstr "Importer une bibliographie"
 
+msgid "Keywords"
+msgstr "Mots clés"
+
 msgid "Last name"
 msgstr "Nom"
 
 msgid "No bibliography entries could be found in import file."
-msgstr ""
-"Aucune entrée de bibliographie n'a pu être trouvée dans le fichier "
-"d'importation."
+msgstr "Aucune entrée de bibliographie n'a pu être trouvée dans le fichier d'importation."
 
 msgid "No sources found"
 msgstr "Aucune source trouvée"
@@ -137,9 +146,7 @@ msgid "No sources registered"
 msgstr "Aucune source enregistrée"
 
 msgid "Only letters, numbers, hyphens and underscores are allowed."
-msgstr ""
-"Seuls les lettres, chiffres, traits d’union et traits de soulignement sont "
-"autorisés."
+msgstr "Seuls les lettres, chiffres, traits d’union et traits de soulignement sont autorisés."
 
 msgid "Optional Fields"
 msgstr "Champs optionnels"
@@ -158,6 +165,9 @@ msgstr "Préfixe"
 
 msgid "Prefix used"
 msgstr "Préfixe utilisé"
+
+msgid "Press Enter or comma to add a keyword. Paste a list to add several."
+msgstr ""
 
 msgid "Published"
 msgstr "Publié"
@@ -183,6 +193,9 @@ msgstr "Sélectionner un fichier"
 msgid "Select source type"
 msgstr "Sélectionnez le type de source"
 
+msgid "Shortcode"
+msgstr ""
+
 msgid "Single value"
 msgstr "Valeur unique"
 
@@ -204,13 +217,8 @@ msgstr "Indice₊"
 msgid "Suffix"
 msgstr "Suffixe"
 
-msgid ""
-"Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote "
-"Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
-msgstr ""
-"Formats pris en charge : BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, "
-"EndNote Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, citations ODT, "
-"citations DOCX"
+msgid "Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
+msgstr "Formats pris en charge : BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, citations ODT, citations DOCX"
 
 msgid "Supscript²"
 msgstr "Exposant²"
@@ -249,6 +257,5 @@ msgid "Warning: this key is already used in your library."
 msgstr "Attention : cette clé est déjà utilisée dans votre bibliothèque."
 
 msgid "You are currently offline. Please try again when you are back online."
-msgstr ""
-"Vous êtes actuellement hors ligne. Veuillez réessayer lorsque vous serez de "
-"nouveau en ligne."
+msgstr "Vous êtes actuellement hors ligne. Veuillez réessayer lorsque vous serez de nouveau en ligne."
+

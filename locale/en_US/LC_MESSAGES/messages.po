@@ -4,9 +4,17 @@
 #
 msgid ""
 msgstr ""
-"Language: en_US\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_US\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgid "Add"
+msgstr "Add\""
+
+msgid "Add a keyword"
+msgstr ""
+
+msgid "Add category"
+msgstr ""
 
 msgid "All categories"
 msgstr "All categories"
@@ -43,6 +51,9 @@ msgstr "Citation key"
 
 msgid "Confirm deletion"
 msgstr "Confirm deletion"
+
+msgid "Could not add the category"
+msgstr ""
 
 msgid "Could not obtain bibliography data"
 msgstr "Could not obtain bibliography data"
@@ -119,6 +130,9 @@ msgstr "Import a bibliography"
 msgid "Import bibliography"
 msgstr "Import bibliography"
 
+msgid "Keywords"
+msgstr "Keywords"
+
 msgid "Last name"
 msgstr "Last name"
 
@@ -152,6 +166,9 @@ msgstr "Prefix"
 msgid "Prefix used"
 msgstr "Prefix used"
 
+msgid "Press Enter or comma to add a keyword. Paste a list to add several."
+msgstr ""
+
 msgid "Published"
 msgstr "Published"
 
@@ -176,6 +193,9 @@ msgstr "Select a file"
 msgid "Select source type"
 msgstr "Select source type"
 
+msgid "Shortcode"
+msgstr ""
+
 msgid "Single value"
 msgstr "Single value"
 
@@ -197,12 +217,8 @@ msgstr "Subscript₊"
 msgid "Suffix"
 msgstr "Suffix"
 
-msgid ""
-"Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote "
-"Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
-msgstr ""
-"Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote "
-"Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
+msgid "Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
+msgstr "Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
 
 msgid "Supscript²"
 msgstr "Supscript²"
@@ -242,3 +258,4 @@ msgstr "Warning: this key is already used in your library."
 
 msgid "You are currently offline. Please try again when you are back online."
 msgstr "You are currently offline. Please try again when you are back online."
+

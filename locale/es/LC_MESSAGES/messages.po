@@ -4,9 +4,17 @@
 #
 msgid ""
 msgstr ""
-"Language: es\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgid "Add"
+msgstr "Añadir\""
+
+msgid "Add a keyword"
+msgstr ""
+
+msgid "Add category"
+msgstr ""
 
 msgid "All categories"
 msgstr "Todas las categorías"
@@ -43,6 +51,9 @@ msgstr "Clave de cita"
 
 msgid "Confirm deletion"
 msgstr "Confirmar acción"
+
+msgid "Could not add the category"
+msgstr ""
 
 msgid "Could not obtain bibliography data"
 msgstr "No se pudieron obtener datos bibliográficos"
@@ -96,8 +107,7 @@ msgid "Export selected bibliography entries."
 msgstr "Exportar los elementos seleccionados de la bibliografía."
 
 msgid "Field cannot not be saved. Fidus Writer does not support the field."
-msgstr ""
-"No se pudo guardar el campo. Fidus Writer no es compatible con el campo."
+msgstr "No se pudo guardar el campo. Fidus Writer no es compatible con el campo."
 
 msgid "Field does not contain a valid EDTF string."
 msgstr "El campo no contiene una secuencia EDTF valida."
@@ -120,12 +130,14 @@ msgstr "Importar una bibliografía"
 msgid "Import bibliography"
 msgstr "Importar bibliografía"
 
+msgid "Keywords"
+msgstr "Palabras claves"
+
 msgid "Last name"
 msgstr "Apellido"
 
 msgid "No bibliography entries could be found in import file."
-msgstr ""
-"No se encontraron entradas de bibliografía en el archivo de importación."
+msgstr "No se encontraron entradas de bibliografía en el archivo de importación."
 
 msgid "No sources found"
 msgstr "No se encontraron fuentes"
@@ -154,6 +166,9 @@ msgstr "Prefijo"
 msgid "Prefix used"
 msgstr "Prefijo utilizado"
 
+msgid "Press Enter or comma to add a keyword. Paste a list to add several."
+msgstr ""
+
 msgid "Published"
 msgstr "Publicado"
 
@@ -178,6 +193,9 @@ msgstr "Selecciona un archivo"
 msgid "Select source type"
 msgstr "Seleccionar tipo de fuente"
 
+msgid "Shortcode"
+msgstr ""
+
 msgid "Single value"
 msgstr "Valor único"
 
@@ -199,12 +217,8 @@ msgstr "Subíndice₊"
 msgid "Suffix"
 msgstr "Sufijo"
 
-msgid ""
-"Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote "
-"Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
-msgstr ""
-"Formatos admitidos: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote "
-"Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, citas ODT, citas DOCX"
+msgid "Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
+msgstr "Formatos admitidos: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, citas ODT, citas DOCX"
 
 msgid "Supscript²"
 msgstr "Superíndice²"
@@ -243,6 +257,5 @@ msgid "Warning: this key is already used in your library."
 msgstr "Advertencia: esta clave ya está utilizada en su biblioteca."
 
 msgid "You are currently offline. Please try again when you are back online."
-msgstr ""
-"Actualmente estás desconectado. Vuelva a intentarlo cuando vuelva a estar en"
-" línea."
+msgstr "Actualmente estás desconectado. Vuelva a intentarlo cuando vuelva a estar en línea."
+

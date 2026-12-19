@@ -17,18 +17,24 @@ const categoriesTemplate = (): string =>
     `<div class="fw-floating-field bib-categories">
         <label>${gettext("Categories")}</label>
         <div id="categories-field"></div>
+        <div class="bib-add-category">
+            <input type="text" id="new-category" placeholder="${gettext("Add category")}">
+            <button type="button" class="fw-button fw-light fw-small" id="add-category-btn">
+                ${gettext("Add")}
+            </button>
+        </div>
     </div>`
 
 export const bibDialog = ({
     bib_type,
-    bibTypes,
-    hasCats
+    bibTypes
 }: {
     bib_type: string | false
     bibTypes: typeof BibTypes
-    hasCats: boolean
 }): string => {
     const typeTitles = getAllTypeTitles()
+    // Design 5 (boards 22/25/26): the Categories tab is always shown so
+    // that new users can create categories from the form.
     const tabs = [
         {
             id: "req-fields-tab",
@@ -39,15 +45,13 @@ export const bibDialog = ({
             id: "opt-fields-tab",
             title: gettext("Optional Fields"),
             template: optionalFieldsTemplate
-        }
-    ]
-    if (hasCats) {
-        tabs.push({
+        },
+        {
             id: "categories-tab",
             title: gettext("Categories"),
             template: categoriesTemplate
-        })
-    }
+        }
+    ]
     const dialogTabs = new DialogTabs(tabs, {containerId: "bib-dialog-tabs"})
     return `<div class="bib-dialog-header">
             <div class="fw-select-container">
@@ -70,7 +74,8 @@ export const bibDialog = ({
                 <div class="fw-select-arrow fa fa-caret-down"></div>
             </div>
             <div class="entry-key-input-container">
-                <input type="text" id="entry-key" class="fw-button fw-light" value="" placeholder="${gettext("Citation key")}" />
+                <input type="text" id="entry-key" class="fw-button fw-light" value="" list="entry-key-suggestions" placeholder="${gettext("Citation key")}" />
+                <datalist id="entry-key-suggestions"></datalist>
                 <div id="entry-key-warning" class="entry-key-warning"></div>
             </div>
         </div>

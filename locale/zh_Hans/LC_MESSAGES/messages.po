@@ -4,9 +4,17 @@
 #
 msgid ""
 msgstr ""
-"Language: zh_Hans\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_Hans\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgid "Add"
+msgstr "添加\""
+
+msgid "Add a keyword"
+msgstr ""
+
+msgid "Add category"
+msgstr ""
 
 msgid "All categories"
 msgstr "所有类别"
@@ -43,6 +51,9 @@ msgstr "引文键"
 
 msgid "Confirm deletion"
 msgstr "确认删除"
+
+msgid "Could not add the category"
+msgstr ""
 
 msgid "Could not obtain bibliography data"
 msgstr "无法获取参考书目数据"
@@ -119,6 +130,9 @@ msgstr "导入参考书目"
 msgid "Import bibliography"
 msgstr "导入参考书目"
 
+msgid "Keywords"
+msgstr "关键词"
+
 msgid "Last name"
 msgstr "姓"
 
@@ -152,6 +166,9 @@ msgstr "前缀"
 msgid "Prefix used"
 msgstr "使用的前缀"
 
+msgid "Press Enter or comma to add a keyword. Paste a list to add several."
+msgstr ""
+
 msgid "Published"
 msgstr "已发表"
 
@@ -176,6 +193,9 @@ msgstr "选择一个文件"
 msgid "Select source type"
 msgstr "选择来源类型"
 
+msgid "Shortcode"
+msgstr ""
+
 msgid "Single value"
 msgstr "单值"
 
@@ -197,12 +217,8 @@ msgstr "下标₊"
 msgid "Suffix"
 msgstr "后缀"
 
-msgid ""
-"Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote "
-"Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
-msgstr ""
-"支持的格式：BibTeX/BibLaTeX、CSL-JSON、RIS、EndNote XML、EndNote Tagged、Citavi "
-"XML、Citavi JSON、NBIB/PubMed、ODT 引文、DOCX 引文"
+msgid "Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
+msgstr "支持的格式：BibTeX/BibLaTeX、CSL-JSON、RIS、EndNote XML、EndNote Tagged、Citavi XML、Citavi JSON、NBIB/PubMed、ODT 引文、DOCX 引文"
 
 msgid "Supscript²"
 msgstr "上标²"
@@ -242,3 +258,4 @@ msgstr "警告：该密钥已在您的库中使用。"
 
 msgid "You are currently offline. Please try again when you are back online."
 msgstr "您目前处于离线状态。请当您重新上线后重试。"
+

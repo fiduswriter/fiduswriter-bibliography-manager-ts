@@ -4,16 +4,23 @@
 #
 msgid ""
 msgstr ""
-"Language: it\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: it\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgid "Add"
+msgstr "Inserisci\""
+
+msgid "Add a keyword"
+msgstr ""
+
+msgid "Add category"
+msgstr ""
 
 msgid "All categories"
 msgstr "Tutte le categorie"
 
 msgid "An error occured while reading a bibliography entry"
-msgstr ""
-"Si è verificato un errore durante la lettura di una voce bibliografica"
+msgstr "Si è verificato un errore durante la lettura di una voce bibliografica"
 
 msgid "and"
 msgstr "e"
@@ -44,6 +51,9 @@ msgstr "Chiave di citazione"
 
 msgid "Confirm deletion"
 msgstr "Conferma eliminazione"
+
+msgid "Could not add the category"
+msgstr ""
 
 msgid "Could not obtain bibliography data"
 msgstr "Impossibile ottenere i dati bibliografici"
@@ -120,6 +130,9 @@ msgstr "Importa una bibliografia"
 msgid "Import bibliography"
 msgstr "Importa bibliografia"
 
+msgid "Keywords"
+msgstr "Parole chiave"
+
 msgid "Last name"
 msgstr "Cognome"
 
@@ -153,6 +166,9 @@ msgstr "Prefisso"
 msgid "Prefix used"
 msgstr "Prefisso utilizzato"
 
+msgid "Press Enter or comma to add a keyword. Paste a list to add several."
+msgstr ""
+
 msgid "Published"
 msgstr "Pubblicato"
 
@@ -177,6 +193,9 @@ msgstr "Seleziona un file"
 msgid "Select source type"
 msgstr "Selezione il tipo di fonte"
 
+msgid "Shortcode"
+msgstr ""
+
 msgid "Single value"
 msgstr "Singolo valore"
 
@@ -198,12 +217,8 @@ msgstr "Subscript₊"
 msgid "Suffix"
 msgstr "Suffisso"
 
-msgid ""
-"Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote "
-"Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
-msgstr ""
-"Formati supportati: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote "
-"Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, citazioni ODT, citazioni DOCX"
+msgid "Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
+msgstr "Formati supportati: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, citazioni ODT, citazioni DOCX"
 
 msgid "Supscript²"
 msgstr "Supscript²"
@@ -243,3 +258,4 @@ msgstr "Attenzione: questa chiave è già utilizzata nella tua libreria."
 
 msgid "You are currently offline. Please try again when you are back online."
 msgstr "Sei attualmente offline. Riprova quando torni online."
+

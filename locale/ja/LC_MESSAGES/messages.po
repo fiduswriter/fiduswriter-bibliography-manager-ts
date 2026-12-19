@@ -4,9 +4,17 @@
 #
 msgid ""
 msgstr ""
-"Language: ja\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ja\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgid "Add"
+msgstr "追加\""
+
+msgid "Add a keyword"
+msgstr ""
+
+msgid "Add category"
+msgstr ""
 
 msgid "All categories"
 msgstr "すべてのカテゴリ"
@@ -43,6 +51,9 @@ msgstr "引用キー"
 
 msgid "Confirm deletion"
 msgstr "削除の確認"
+
+msgid "Could not add the category"
+msgstr ""
 
 msgid "Could not obtain bibliography data"
 msgstr "書誌データを取得できませんでした"
@@ -119,6 +130,9 @@ msgstr "参考文献をインポート"
 msgid "Import bibliography"
 msgstr "参考文献をインポート"
 
+msgid "Keywords"
+msgstr "キーワード"
+
 msgid "Last name"
 msgstr "苗字"
 
@@ -152,6 +166,9 @@ msgstr "プレフィックス"
 msgid "Prefix used"
 msgstr "使用されるプレフィックス"
 
+msgid "Press Enter or comma to add a keyword. Paste a list to add several."
+msgstr ""
+
 msgid "Published"
 msgstr "発行済み"
 
@@ -176,6 +193,9 @@ msgstr "ファイルを選択してください"
 msgid "Select source type"
 msgstr "ソースタイプを選択してください"
 
+msgid "Shortcode"
+msgstr ""
+
 msgid "Single value"
 msgstr "単一の値"
 
@@ -197,12 +217,8 @@ msgstr "下付き文字₊"
 msgid "Suffix"
 msgstr "サフィックス"
 
-msgid ""
-"Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote "
-"Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
-msgstr ""
-"サポートされている形式: BibTeX/BibLaTeX、CSL-JSON、RIS、EndNote XML、EndNote Tagged、Citavi "
-"XML、Citavi JSON、NBIB/PubMed、ODT 引用、DOCX 引用"
+msgid "Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
+msgstr "サポートされている形式: BibTeX/BibLaTeX、CSL-JSON、RIS、EndNote XML、EndNote Tagged、Citavi XML、Citavi JSON、NBIB/PubMed、ODT 引用、DOCX 引用"
 
 msgid "Supscript²"
 msgstr "添え字²"
@@ -242,3 +258,4 @@ msgstr "警告: このキーはライブラリですでに使用されていま�
 
 msgid "You are currently offline. Please try again when you are back online."
 msgstr "現在オフラインです。オンラインに戻ったら、もう一度お試しください。"
+

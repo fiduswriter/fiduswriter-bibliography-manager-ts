@@ -4,9 +4,17 @@
 #
 msgid ""
 msgstr ""
-"Language: pl\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: pl\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgid "Add"
+msgstr "Dodaj\""
+
+msgid "Add a keyword"
+msgstr ""
+
+msgid "Add category"
+msgstr ""
 
 msgid "All categories"
 msgstr "Wszystkie kategorie"
@@ -43,6 +51,9 @@ msgstr "Klucz cytatu"
 
 msgid "Confirm deletion"
 msgstr "Potwierdź usunięcie"
+
+msgid "Could not add the category"
+msgstr ""
 
 msgid "Could not obtain bibliography data"
 msgstr "Nie można uzyskać danych bibliograficznych"
@@ -119,6 +130,9 @@ msgstr "Importuj bibliografię"
 msgid "Import bibliography"
 msgstr "Importuj bibliografię"
 
+msgid "Keywords"
+msgstr "Słowa kluczowe"
+
 msgid "Last name"
 msgstr "Nazwisko"
 
@@ -152,6 +166,9 @@ msgstr "Prefiks"
 msgid "Prefix used"
 msgstr "Używany przedrostek"
 
+msgid "Press Enter or comma to add a keyword. Paste a list to add several."
+msgstr ""
+
 msgid "Published"
 msgstr "Opublikowany"
 
@@ -176,6 +193,9 @@ msgstr "Wybierz plik"
 msgid "Select source type"
 msgstr "Wybierz typ źródła"
 
+msgid "Shortcode"
+msgstr ""
+
 msgid "Single value"
 msgstr "Pojedyncza wartość"
 
@@ -197,12 +217,8 @@ msgstr "Indeks dolny₊"
 msgid "Suffix"
 msgstr "Przyrostek"
 
-msgid ""
-"Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote "
-"Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
-msgstr ""
-"Obsługiwane formaty: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote "
-"Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, cytaty ODT, cytaty DOCX"
+msgid "Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
+msgstr "Obsługiwane formaty: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, cytaty ODT, cytaty DOCX"
 
 msgid "Supscript²"
 msgstr "Dolny²"
@@ -241,5 +257,5 @@ msgid "Warning: this key is already used in your library."
 msgstr "Ostrzeżenie: ten klucz jest już używany w Twojej bibliotece."
 
 msgid "You are currently offline. Please try again when you are back online."
-msgstr ""
-"Aktualnie jesteś offline. Spróbuj ponownie, gdy będziesz ponownie online."
+msgstr "Aktualnie jesteś offline. Spróbuj ponownie, gdy będziesz ponownie online."
+

@@ -4,9 +4,17 @@
 #
 msgid ""
 msgstr ""
-"Language: ru\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgid "Add"
+msgstr "Добавить\""
+
+msgid "Add a keyword"
+msgstr ""
+
+msgid "Add category"
+msgstr ""
 
 msgid "All categories"
 msgstr "Все категории"
@@ -43,6 +51,9 @@ msgstr "Ключ цитирования"
 
 msgid "Confirm deletion"
 msgstr "Подтвердить удаление"
+
+msgid "Could not add the category"
+msgstr ""
 
 msgid "Could not obtain bibliography data"
 msgstr "Не удалось получить данные библиографии."
@@ -119,6 +130,9 @@ msgstr "Импортировать библиографию"
 msgid "Import bibliography"
 msgstr "Импортная библиография"
 
+msgid "Keywords"
+msgstr "Ключевые слова"
+
 msgid "Last name"
 msgstr "Фамилия"
 
@@ -152,6 +166,9 @@ msgstr "Префикс"
 msgid "Prefix used"
 msgstr "Префикс использован"
 
+msgid "Press Enter or comma to add a keyword. Paste a list to add several."
+msgstr ""
+
 msgid "Published"
 msgstr "Опубликовано"
 
@@ -176,6 +193,9 @@ msgstr "Выберите файл"
 msgid "Select source type"
 msgstr "Выберите тип источника"
 
+msgid "Shortcode"
+msgstr ""
+
 msgid "Single value"
 msgstr "Одно значение"
 
@@ -197,12 +217,8 @@ msgstr "Индекс₊"
 msgid "Suffix"
 msgstr "Суффикс"
 
-msgid ""
-"Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote "
-"Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
-msgstr ""
-"Поддерживаемые форматы: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote"
-" Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, цитаты ODT, цитаты DOCX."
+msgid "Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
+msgstr "Поддерживаемые форматы: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, цитаты ODT, цитаты DOCX."
 
 msgid "Supscript²"
 msgstr "Верхний индекс²"
@@ -241,6 +257,5 @@ msgid "Warning: this key is already used in your library."
 msgstr "Внимание: этот ключ уже используется в вашей библиотеке."
 
 msgid "You are currently offline. Please try again when you are back online."
-msgstr ""
-"Вы сейчас не в сети. Пожалуйста, повторите попытку, когда вернетесь в "
-"Интернет."
+msgstr "Вы сейчас не в сети. Пожалуйста, повторите попытку, когда вернетесь в Интернет."
+

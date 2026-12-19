@@ -4,9 +4,17 @@
 #
 msgid ""
 msgstr ""
-"Language: ko\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ko\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgid "Add"
+msgstr "추가\""
+
+msgid "Add a keyword"
+msgstr ""
+
+msgid "Add category"
+msgstr ""
 
 msgid "All categories"
 msgstr "모든 카테고리"
@@ -43,6 +51,9 @@ msgstr "인용 키"
 
 msgid "Confirm deletion"
 msgstr "삭제 확인"
+
+msgid "Could not add the category"
+msgstr ""
 
 msgid "Could not obtain bibliography data"
 msgstr "참고문헌 데이터를 가져올 수 없습니다."
@@ -119,6 +130,9 @@ msgstr "참고문헌 가져오기"
 msgid "Import bibliography"
 msgstr "참고문헌 가져오기"
 
+msgid "Keywords"
+msgstr "키워드"
+
 msgid "Last name"
 msgstr "성"
 
@@ -152,6 +166,9 @@ msgstr "접두사"
 msgid "Prefix used"
 msgstr "사용된 접두사"
 
+msgid "Press Enter or comma to add a keyword. Paste a list to add several."
+msgstr ""
+
 msgid "Published"
 msgstr "게시됨"
 
@@ -176,6 +193,9 @@ msgstr "파일 선택"
 msgid "Select source type"
 msgstr "소스 유형 선택"
 
+msgid "Shortcode"
+msgstr ""
+
 msgid "Single value"
 msgstr "단일 값"
 
@@ -197,12 +217,8 @@ msgstr "아래첨자₊"
 msgid "Suffix"
 msgstr "접미사"
 
-msgid ""
-"Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote "
-"Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
-msgstr ""
-"지원되는 형식: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote Tagged, Citavi"
-" XML, Citavi JSON, NBIB/PubMed, ODT 인용, DOCX 인용"
+msgid "Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
+msgstr "지원되는 형식: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT 인용, DOCX 인용"
 
 msgid "Supscript²"
 msgstr "아래첨자²"
@@ -242,3 +258,4 @@ msgstr "경고: 이 키는 이미 라이브러리에서 사용되었습니다."
 
 msgid "You are currently offline. Please try again when you are back online."
 msgstr "현재 오프라인 상태입니다. 다시 온라인 상태가 되면 다시 시도해 주세요."
+

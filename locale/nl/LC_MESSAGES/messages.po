@@ -4,9 +4,17 @@
 #
 msgid ""
 msgstr ""
-"Language: nl\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: nl\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgid "Add"
+msgstr "Toevoegen\""
+
+msgid "Add a keyword"
+msgstr ""
+
+msgid "Add category"
+msgstr ""
 
 msgid "All categories"
 msgstr "Alle categorieën"
@@ -43,6 +51,9 @@ msgstr "Citatiesleutel"
 
 msgid "Confirm deletion"
 msgstr "Bevestig het verwijderen"
+
+msgid "Could not add the category"
+msgstr ""
 
 msgid "Could not obtain bibliography data"
 msgstr "Kon geen bibliografiegegevens verkrijgen"
@@ -96,8 +107,7 @@ msgid "Export selected bibliography entries."
 msgstr "Geselecteerde bibliografie-items exporteren."
 
 msgid "Field cannot not be saved. Fidus Writer does not support the field."
-msgstr ""
-"Veld kan niet worden opgeslagen. Fidus Writer ondersteunt het veld niet."
+msgstr "Veld kan niet worden opgeslagen. Fidus Writer ondersteunt het veld niet."
 
 msgid "Field does not contain a valid EDTF string."
 msgstr "Veld bevat geen geldige EDTF-tekenreeks."
@@ -120,6 +130,9 @@ msgstr "Importeer een bibliografie"
 msgid "Import bibliography"
 msgstr "Bibliografie importeren"
 
+msgid "Keywords"
+msgstr "Trefwoorden"
+
 msgid "Last name"
 msgstr "Achternaam"
 
@@ -133,9 +146,7 @@ msgid "No sources registered"
 msgstr "Geen bronnen geregistreerd"
 
 msgid "Only letters, numbers, hyphens and underscores are allowed."
-msgstr ""
-"Alleen letters, cijfers, koppeltekens en onderstrepingstekens zijn "
-"toegestaan."
+msgstr "Alleen letters, cijfers, koppeltekens en onderstrepingstekens zijn toegestaan."
 
 msgid "Optional Fields"
 msgstr "Optionele velden"
@@ -154,6 +165,9 @@ msgstr "Voorvoegsel"
 
 msgid "Prefix used"
 msgstr "Voorvoegsel gebruikt"
+
+msgid "Press Enter or comma to add a keyword. Paste a list to add several."
+msgstr ""
 
 msgid "Published"
 msgstr "Gepubliceerd"
@@ -179,6 +193,9 @@ msgstr "Selecteer een bestand"
 msgid "Select source type"
 msgstr "Selecteer brontype"
 
+msgid "Shortcode"
+msgstr ""
+
 msgid "Single value"
 msgstr "Enkele waarde"
 
@@ -200,12 +217,8 @@ msgstr "Abonnement₊"
 msgid "Suffix"
 msgstr "Achtervoegsel"
 
-msgid ""
-"Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote "
-"Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
-msgstr ""
-"Ondersteunde formaten: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote "
-"Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT-citaties, DOCX-citaties"
+msgid "Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
+msgstr "Ondersteunde formaten: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT-citaties, DOCX-citaties"
 
 msgid "Supscript²"
 msgstr "Supscript²"
@@ -244,5 +257,5 @@ msgid "Warning: this key is already used in your library."
 msgstr "Waarschuwing: deze sleutel wordt al gebruikt in uw bibliotheek."
 
 msgid "You are currently offline. Please try again when you are back online."
-msgstr ""
-"Je bent momenteel offline. Probeer het opnieuw als u weer online bent."
+msgstr "Je bent momenteel offline. Probeer het opnieuw als u weer online bent."
+

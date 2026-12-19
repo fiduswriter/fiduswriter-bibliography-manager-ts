@@ -172,6 +172,18 @@ Modal header
     min-height: 1em;
 }
 
+/* Design 5 (boards 25/26): inline category creation in the source form. */
+.bib-add-category {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.bib-add-category input {
+    flex: 1 1 auto;
+}
+
 .bib-entry-key {
     font-size: 0.9em;
     color: var(--cs-5-text);

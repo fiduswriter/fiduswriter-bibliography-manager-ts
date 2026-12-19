@@ -4,9 +4,17 @@
 #
 msgid ""
 msgstr ""
-"Language: tr\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgid "Add"
+msgstr "Ekle\""
+
+msgid "Add a keyword"
+msgstr ""
+
+msgid "Add category"
+msgstr ""
 
 msgid "All categories"
 msgstr "Tüm kategoriler"
@@ -43,6 +51,9 @@ msgstr "Alıntı anahtarı"
 
 msgid "Confirm deletion"
 msgstr "Silmeyi onayla"
+
+msgid "Could not add the category"
+msgstr ""
 
 msgid "Could not obtain bibliography data"
 msgstr "Bibliyografya verileri elde edilemedi"
@@ -119,6 +130,9 @@ msgstr "Kaynakçayı içe aktarma"
 msgid "Import bibliography"
 msgstr "Bibliyografyayı içe aktar"
 
+msgid "Keywords"
+msgstr "Anahtar kelimeler"
+
 msgid "Last name"
 msgstr "Soy isim"
 
@@ -132,8 +146,7 @@ msgid "No sources registered"
 msgstr "Kayıtlı kaynak yok"
 
 msgid "Only letters, numbers, hyphens and underscores are allowed."
-msgstr ""
-"Yalnızca harflere, sayılara, kısa çizgilere ve alt çizgilere izin verilir."
+msgstr "Yalnızca harflere, sayılara, kısa çizgilere ve alt çizgilere izin verilir."
 
 msgid "Optional Fields"
 msgstr "İsteğe Bağlı Alanlar"
@@ -152,6 +165,9 @@ msgstr "Önek"
 
 msgid "Prefix used"
 msgstr "Kullanılan önek"
+
+msgid "Press Enter or comma to add a keyword. Paste a list to add several."
+msgstr ""
 
 msgid "Published"
 msgstr "Yayınlandı"
@@ -177,6 +193,9 @@ msgstr "Bir dosya seçin"
 msgid "Select source type"
 msgstr "Kaynak türünü seçin"
 
+msgid "Shortcode"
+msgstr ""
+
 msgid "Single value"
 msgstr "Tek değer"
 
@@ -198,13 +217,8 @@ msgstr "Abonelik₊"
 msgid "Suffix"
 msgstr "son ek"
 
-msgid ""
-"Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote "
-"Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
-msgstr ""
-"Desteklenen formatlar: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote "
-"Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT alıntıları, DOCX "
-"alıntıları"
+msgid "Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
+msgstr "Desteklenen formatlar: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT alıntıları, DOCX alıntıları"
 
 msgid "Supscript²"
 msgstr "Ek²"
@@ -243,5 +257,5 @@ msgid "Warning: this key is already used in your library."
 msgstr "Uyarı: Bu anahtar zaten kitaplığınızda kullanılıyor."
 
 msgid "You are currently offline. Please try again when you are back online."
-msgstr ""
-"Şu anda çevrimdışısınız. Lütfen tekrar çevrimiçi olduğunuzda tekrar deneyin."
+msgstr "Şu anda çevrimdışısınız. Lütfen tekrar çevrimiçi olduğunuzda tekrar deneyin."
+

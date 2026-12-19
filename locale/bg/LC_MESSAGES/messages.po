@@ -4,9 +4,17 @@
 #
 msgid ""
 msgstr ""
-"Language: bg\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: bg\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgid "Add"
+msgstr "Добави\""
+
+msgid "Add a keyword"
+msgstr ""
+
+msgid "Add category"
+msgstr ""
 
 msgid "All categories"
 msgstr "Всички категории"
@@ -43,6 +51,9 @@ msgstr "Ключ за цитиране"
 
 msgid "Confirm deletion"
 msgstr "Потвърди изтриването"
+
+msgid "Could not add the category"
+msgstr ""
 
 msgid "Could not obtain bibliography data"
 msgstr "Данни за библиография не можаха да се получат"
@@ -119,12 +130,14 @@ msgstr "Импортиране на библиография"
 msgid "Import bibliography"
 msgstr "Импортиране на библиография"
 
+msgid "Keywords"
+msgstr "Ключови думи"
+
 msgid "Last name"
 msgstr "Фамилия"
 
 msgid "No bibliography entries could be found in import file."
-msgstr ""
-"Във файла за импортиране не могат да бъдат намерени библиографски записи."
+msgstr "Във файла за импортиране не могат да бъдат намерени библиографски записи."
 
 msgid "No sources found"
 msgstr "Няма намерени източници"
@@ -153,6 +166,9 @@ msgstr "префикс"
 msgid "Prefix used"
 msgstr "Използван префикс"
 
+msgid "Press Enter or comma to add a keyword. Paste a list to add several."
+msgstr ""
+
 msgid "Published"
 msgstr "Публикувани"
 
@@ -177,6 +193,9 @@ msgstr "Изберете файл"
 msgid "Select source type"
 msgstr "Избери тип на източника"
 
+msgid "Shortcode"
+msgstr ""
+
 msgid "Single value"
 msgstr "Единична стойност"
 
@@ -198,12 +217,8 @@ msgstr "Subscript₊"
 msgid "Suffix"
 msgstr "Наставка"
 
-msgid ""
-"Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote "
-"Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
-msgstr ""
-"Поддържани формати: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote "
-"Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT цитати, DOCX цитати"
+msgid "Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
+msgstr "Поддържани формати: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT цитати, DOCX цитати"
 
 msgid "Supscript²"
 msgstr "Supscript²"
@@ -242,5 +257,5 @@ msgid "Warning: this key is already used in your library."
 msgstr "Предупреждение: този ключ вече се използва във вашата библиотека."
 
 msgid "You are currently offline. Please try again when you are back online."
-msgstr ""
-"В момента сте офлайн. Моля, опитайте отново, когато се върнете онлайн."
+msgstr "В момента сте офлайн. Моля, опитайте отново, когато се върнете онлайн."
+

@@ -4,9 +4,17 @@
 #
 msgid ""
 msgstr ""
-"Language: de\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgid "Add"
+msgstr "Hinzufügen\""
+
+msgid "Add a keyword"
+msgstr ""
+
+msgid "Add category"
+msgstr "Kategorie hinzufügen"
 
 msgid "All categories"
 msgstr "Alle Kategorien"
@@ -43,6 +51,9 @@ msgstr "Zitierschlüssel"
 
 msgid "Confirm deletion"
 msgstr "Entfernen bestätigen"
+
+msgid "Could not add the category"
+msgstr "Die Kategorie konnte nicht hinzugefügt werden"
 
 msgid "Could not obtain bibliography data"
 msgstr "Es konnten keine Bibliografiedaten abgerufen werden"
@@ -96,8 +107,7 @@ msgid "Export selected bibliography entries."
 msgstr "Exportieren Sie ausgewählte Bibliographieeinträge."
 
 msgid "Field cannot not be saved. Fidus Writer does not support the field."
-msgstr ""
-"Feld kann nicht gespeichert werden. Fidus Writer unterstützt das Feld nicht."
+msgstr "Feld kann nicht gespeichert werden. Fidus Writer unterstützt das Feld nicht."
 
 msgid "Field does not contain a valid EDTF string."
 msgstr "Das Feld enthält keine gültige EDTF-Zeichenfolge."
@@ -120,6 +130,9 @@ msgstr "Importieren Sie eine Bibliographie"
 msgid "Import bibliography"
 msgstr "Bibliographie importieren"
 
+msgid "Keywords"
+msgstr "Keywörter"
+
 msgid "Last name"
 msgstr "Nachname"
 
@@ -133,8 +146,7 @@ msgid "No sources registered"
 msgstr "Keine Quellen registriert"
 
 msgid "Only letters, numbers, hyphens and underscores are allowed."
-msgstr ""
-"Es sind nur Buchstaben, Zahlen, Bindestriche und Unterstriche zulässig."
+msgstr "Es sind nur Buchstaben, Zahlen, Bindestriche und Unterstriche zulässig."
 
 msgid "Optional Fields"
 msgstr "Optionale Angaben"
@@ -153,6 +165,9 @@ msgstr "Präfix"
 
 msgid "Prefix used"
 msgstr "Präfix verwendet"
+
+msgid "Press Enter or comma to add a keyword. Paste a list to add several."
+msgstr ""
 
 msgid "Published"
 msgstr "Veröffentlicht"
@@ -178,6 +193,9 @@ msgstr "Datei wählen"
 msgid "Select source type"
 msgstr "Dokumententyp wählen"
 
+msgid "Shortcode"
+msgstr ""
+
 msgid "Single value"
 msgstr "Einzelwert"
 
@@ -199,12 +217,8 @@ msgstr "Tiefgestellt₊"
 msgid "Suffix"
 msgstr "Suffix"
 
-msgid ""
-"Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote "
-"Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
-msgstr ""
-"Unterstützte Formate: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote "
-"Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT-Zitate, DOCX-Zitate"
+msgid "Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
+msgstr "Unterstützte Formate: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT-Zitate, DOCX-Zitate"
 
 msgid "Supscript²"
 msgstr "Hochgestellt²"
@@ -243,6 +257,5 @@ msgid "Warning: this key is already used in your library."
 msgstr "Warnung: Dieser Schlüssel wird bereits in Ihrer Bibliothek verwendet."
 
 msgid "You are currently offline. Please try again when you are back online."
-msgstr ""
-"Sie sind derzeit offline. Bitte versuchen Sie es erneut, wenn Sie wieder "
-"online sind."
+msgstr "Sie sind derzeit offline. Bitte versuchen Sie es erneut, wenn Sie wieder online sind."
+

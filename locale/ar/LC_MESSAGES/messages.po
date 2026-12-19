@@ -4,9 +4,17 @@
 #
 msgid ""
 msgstr ""
-"Language: ar\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgid "Add"
+msgstr "إضافة\""
+
+msgid "Add a keyword"
+msgstr ""
+
+msgid "Add category"
+msgstr ""
 
 msgid "All categories"
 msgstr "جميع الفئات"
@@ -43,6 +51,9 @@ msgstr "مفتاح الاقتباس"
 
 msgid "Confirm deletion"
 msgstr "تأكيد الحذف"
+
+msgid "Could not add the category"
+msgstr ""
 
 msgid "Could not obtain bibliography data"
 msgstr "لا يمكن الحصول على البيانات الببليوغرافية"
@@ -119,6 +130,9 @@ msgstr "استيراد قائمة المراجع"
 msgid "Import bibliography"
 msgstr "استيراد الببليوغرافيا"
 
+msgid "Keywords"
+msgstr "كلمات مفتاحية"
+
 msgid "Last name"
 msgstr "اسم العائلة"
 
@@ -152,6 +166,9 @@ msgstr "بادئة"
 msgid "Prefix used"
 msgstr "البادئة المستخدمة"
 
+msgid "Press Enter or comma to add a keyword. Paste a list to add several."
+msgstr ""
+
 msgid "Published"
 msgstr "تم النشر"
 
@@ -176,6 +193,9 @@ msgstr "حدد ملفًا"
 msgid "Select source type"
 msgstr "حدد نوع المصدر"
 
+msgid "Shortcode"
+msgstr ""
+
 msgid "Single value"
 msgstr "قيمة واحدة"
 
@@ -197,12 +217,8 @@ msgstr "منخفض₊"
 msgid "Suffix"
 msgstr "لاحقة"
 
-msgid ""
-"Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote "
-"Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
-msgstr ""
-"التنسيقات المدعومة: BibTeX/BibLaTeX، CSL-JSON، RIS، EndNote XML، EndNote "
-"Tagged، Citavi XML، Citavi JSON، NBIB/PubMed، استشهادات ODT، استشهادات DOCX"
+msgid "Supported formats: BibTeX/BibLaTeX, CSL-JSON, RIS, EndNote XML, EndNote Tagged, Citavi XML, Citavi JSON, NBIB/PubMed, ODT citations, DOCX citations"
+msgstr "التنسيقات المدعومة: BibTeX/BibLaTeX، CSL-JSON، RIS، EndNote XML، EndNote Tagged، Citavi XML، Citavi JSON، NBIB/PubMed، استشهادات ODT، استشهادات DOCX"
 
 msgid "Supscript²"
 msgstr "مرتفع²"
@@ -241,5 +257,5 @@ msgid "Warning: this key is already used in your library."
 msgstr "تحذير: هذا المفتاح مستخدم بالفعل في مكتبتك."
 
 msgid "You are currently offline. Please try again when you are back online."
-msgstr ""
-"أنت غير متصل حاليا. يرجى المحاولة مرة أخرى عندما تعود متصلاً بالإنترنت."
+msgstr "أنت غير متصل حاليا. يرجى المحاولة مرة أخرى عندما تعود متصلاً بالإنترنت."
+

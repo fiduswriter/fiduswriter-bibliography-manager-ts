@@ -194,7 +194,7 @@ Modal header
    the file/add buttons a visible outline until fwtoolkit's global fix ships. */
 #import-bib-btn,
 #add-category-btn {
-    border-color: var(--fw-border);
+    border: 1px solid var(--fw-border);
 }
 
 .bib-entry-key {

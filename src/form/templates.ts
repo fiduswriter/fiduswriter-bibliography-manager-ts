@@ -15,10 +15,12 @@ const optionalFieldsTemplate = (): string =>
 
 const categoriesTemplate = (): string =>
     `<div class="bib-categories">
-        <div class="bib-categories-heading">${gettext("Categories")}</div>
         <div id="categories-field"></div>
         <div class="bib-add-category">
-            <input type="text" id="new-category" placeholder="${gettext("Add category")}">
+            <div class="fw-floating-field bib-new-category-field">
+                <label>${gettext("Categories")}</label>
+                <input type="text" id="new-category" placeholder="${gettext("Add category")}">
+            </div>
             <button type="button" class="fw-button fw-light fw-small" id="add-category-btn">
                 ${gettext("Add")}
             </button>

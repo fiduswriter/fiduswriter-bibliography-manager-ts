@@ -173,12 +173,6 @@ Modal header
 }
 
 /* Design 5 (boards 25/26): inline category creation in the source form. */
-.bib-categories-heading {
-    font-weight: var(--fw-font-weight-semibold);
-    color: var(--fw-text-primary);
-    margin-bottom: var(--fw-space-2);
-}
-
 .bib-add-category {
     display: flex;
     gap: 8px;
@@ -186,8 +180,12 @@ Modal header
     margin-top: 8px;
 }
 
-.bib-add-category input {
+.bib-add-category .bib-new-category-field {
     flex: 1 1 auto;
+}
+
+.bib-add-category input {
+    width: 100%;
 }
 
 /* The fw-light pills read as plain text on the white dialog surface; give

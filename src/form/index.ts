@@ -247,8 +247,11 @@ export class BibEntryForm {
                     if (!title) {
                         return
                     }
+                    // The server creates a new category for id 0 (see
+                    // bibliography save_category); an empty ids list would
+                    // create nothing and delete the existing ones.
                     this.bibDB
-                        .saveCategories({ids: [], titles: [title]})
+                        .saveCategories({ids: [0], titles: [title]})
                         .then(cats => {
                             newCategoryInput.value = ""
                             this.renderCategories(cats)

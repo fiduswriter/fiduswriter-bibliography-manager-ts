@@ -14,8 +14,8 @@ const optionalFieldsTemplate = (): string =>
     `<div class="bib-fields" id="opt-fields"></div>`
 
 const categoriesTemplate = (): string =>
-    `<div class="fw-floating-field bib-categories">
-        <label>${gettext("Categories")}</label>
+    `<div class="bib-categories">
+        <div class="bib-categories-heading">${gettext("Categories")}</div>
         <div id="categories-field"></div>
         <div class="bib-add-category">
             <input type="text" id="new-category" placeholder="${gettext("Add category")}">

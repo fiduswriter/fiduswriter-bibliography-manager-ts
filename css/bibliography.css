@@ -173,6 +173,12 @@ Modal header
 }
 
 /* Design 5 (boards 25/26): inline category creation in the source form. */
+.bib-categories-heading {
+    font-weight: var(--fw-font-weight-semibold);
+    color: var(--fw-text-primary);
+    margin-bottom: var(--fw-space-2);
+}
+
 .bib-add-category {
     display: flex;
     gap: 8px;
@@ -182,6 +188,13 @@ Modal header
 
 .bib-add-category input {
     flex: 1 1 auto;
+}
+
+/* The fw-light pills read as plain text on the white dialog surface; give
+   the file/add buttons a visible outline until fwtoolkit's global fix ships. */
+#import-bib-btn,
+#add-category-btn {
+    border-color: var(--fw-border);
 }
 
 .bib-entry-key {

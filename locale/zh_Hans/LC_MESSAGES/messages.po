@@ -181,6 +181,9 @@ msgstr "注册新文献"
 msgid "Register New Source"
 msgstr "注册新文献"
 
+msgid "Remove"
+msgstr "消除"
+
 msgid "Required Fields"
 msgstr "必填字段"
 

@@ -53,4 +53,8 @@ export class LiteralFieldForm {
     check(): boolean {
         return this.inlineInput.check()
     }
+
+    destroy(): void {
+        this.inlineInput.view.destroy()
+    }
 }

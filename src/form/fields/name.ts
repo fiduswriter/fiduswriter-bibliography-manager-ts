@@ -1,6 +1,8 @@
-import {TypeSwitch, getFocusIndex, setFocusIndex} from "fwtoolkit"
+import {TypeSwitch, escapeText, initFloatingLabels} from "fwtoolkit"
 import {LiteralFieldForm} from "./literal.js"
 import type {NameDictObject, NodeArray} from "../../types/biblio.js"
+
+let nameFieldInstance = 0
 
 // There are only name lists, no name fields in the data format. The separation
 // between NameFieldForm and NameListForm is for keeping consistency with other fields
@@ -12,6 +14,8 @@ export class NameFieldForm {
     realPerson: boolean
     typeSwitch!: TypeSwitch
     fields: Record<string, LiteralFieldForm> = {}
+    private instanceId = ++nameFieldInstance
+    private formAbort: AbortController | null = null
 
     constructor(
         dom: HTMLElement,
@@ -20,25 +24,27 @@ export class NameFieldForm {
             family: [],
             prefix: [],
             suffix: [],
-            useprefix: false,
-            literal: []
+            useprefix: false
         }
     ) {
-        this.currentValue = initialValue
+        this.currentValue = initialValue || {}
         this.dom = dom
-        // We set the mode based on whether there was a literal name.
-        if (initialValue.literal) {
-            this.realPerson = false
-        } else {
-            this.realPerson = true
-        }
+        // We set the mode based on whether there is a non-empty literal name.
+        // (`literal: []` is still a person entry, not an organization.)
+        this.realPerson = !(
+            this.currentValue.literal &&
+            this.currentValue.literal.length > 0
+        )
     }
 
     init(): void {
         this.typeSwitch = new TypeSwitch({
             dom: this.dom,
+            variant: "icon",
             label1: gettext("Person"),
             label2: gettext("Organization"),
+            icon1: "fa-regular fa-user",
+            icon2: "fa-regular fa-building",
             initialMode: this.realPerson ? 1 : 2,
             beforeChange: () => {
                 const formValue = this.value
@@ -48,78 +54,138 @@ export class NameFieldForm {
             },
             onChange: mode => {
                 this.realPerson = mode === 1
-                const focusIndex = getFocusIndex()
                 this.drawForm()
-                setFocusIndex(focusIndex)
             }
         })
         this.drawForm()
     }
 
     drawForm(): void {
+        this.formAbort?.abort()
+        this.formAbort = new AbortController()
+        this.fields = {}
         if (this.realPerson) {
             this.drawPersonForm()
         } else {
             this.drawOrganizationForm()
         }
+        initFloatingLabels(this.dom)
+    }
+
+    private mountLiteral(
+        key: string,
+        selector: string,
+        initial: NodeArray | undefined,
+        inputId?: string
+    ): void {
+        const mount = this.typeSwitch.innerElement.querySelector(
+            selector
+        ) as HTMLElement
+        const field = new LiteralFieldForm(
+            mount,
+            (initial || []) as unknown as Record<string, unknown>[],
+            false
+        )
+        field.init()
+        if (inputId) {
+            const pm = mount.querySelector(".ProseMirror") as HTMLElement | null
+            if (pm) {
+                pm.id = inputId
+            }
+        }
+        this.fields[key] = field
     }
 
     drawPersonForm(): void {
-        this.fields = {}
+        const idBase = `bib-name-${this.instanceId}`
+        const useprefixId = `${idBase}-useprefix`
         this.typeSwitch.innerElement.innerHTML = `
-                <div class='given field-part field-part-long'></div>
-                <div class='prefix field-part field-part-short'></div>
-                <div class='family field-part field-part-long'></div>
-                <div class='suffix field-part field-part-short'></div>
-                <div class='useprefix field-part'>
-                    <input type='checkbox' class='useprefix'
-                        ${this.currentValue.useprefix ? "checked" : ""}>
-                    &nbsp;${gettext("Prefix used")}
+            <div class="bib-name-person-fields">
+                <div class="bib-subfield bib-subfield-given given fw-floating-field">
+                    <label for="${idBase}-given">${escapeText(
+                        gettext("First name")
+                    )}</label>
+                    <div class="bib-subfield-content"></div>
                 </div>
-            `
-        this.fields["given"] = new LiteralFieldForm(
-            this.typeSwitch.innerElement.querySelector(".given") as HTMLElement,
-            this.currentValue.given as unknown as unknown as Record<string, unknown>[],
-            gettext("First name")
+                <div class="bib-subfield bib-subfield-prefix prefix fw-floating-field">
+                    <label for="${idBase}-prefix">${escapeText(
+                        gettext("Prefix")
+                    )}</label>
+                    <div class="bib-subfield-content"></div>
+                </div>
+                <div class="bib-subfield bib-subfield-family family fw-floating-field">
+                    <label for="${idBase}-family">${escapeText(
+                        gettext("Last name")
+                    )}</label>
+                    <div class="bib-subfield-content"></div>
+                </div>
+                <div class="bib-subfield bib-subfield-suffix suffix fw-floating-field">
+                    <label for="${idBase}-suffix">${escapeText(
+                        gettext("Suffix")
+                    )}</label>
+                    <div class="bib-subfield-content"></div>
+                </div>
+                <div class="bib-name-useprefix">
+                    <input type="checkbox" class="useprefix" id="${useprefixId}" ${
+                        this.currentValue.useprefix ? "checked" : ""
+                    }>
+                    <label for="${useprefixId}">${escapeText(
+                        gettext("Prefix used")
+                    )}</label>
+                </div>
+            </div>
+        `
+        this.mountLiteral(
+            "given",
+            ".bib-subfield-given .bib-subfield-content",
+            this.currentValue.given,
+            `${idBase}-given`
         )
-        this.fields.given.init()
-        this.fields["prefix"] = new LiteralFieldForm(
-            this.typeSwitch.innerElement.querySelector(
-                ".prefix"
-            ) as HTMLElement,
-            this.currentValue.prefix as unknown as Record<string, unknown>[],
-            gettext("Prefix")
+        this.mountLiteral(
+            "prefix",
+            ".bib-subfield-prefix .bib-subfield-content",
+            this.currentValue.prefix,
+            `${idBase}-prefix`
         )
-        this.fields.prefix.init()
-        this.fields["family"] = new LiteralFieldForm(
-            this.typeSwitch.innerElement.querySelector(
-                ".family"
-            ) as HTMLElement,
-            this.currentValue.family as unknown as Record<string, unknown>[],
-            gettext("Last name")
+        this.mountLiteral(
+            "family",
+            ".bib-subfield-family .bib-subfield-content",
+            this.currentValue.family,
+            `${idBase}-family`
         )
-        this.fields.family.init()
-        this.fields["suffix"] = new LiteralFieldForm(
-            this.typeSwitch.innerElement.querySelector(
-                ".suffix"
-            ) as HTMLElement,
-            this.currentValue.suffix as unknown as Record<string, unknown>[],
-            gettext("Suffix")
+        this.mountLiteral(
+            "suffix",
+            ".bib-subfield-suffix .bib-subfield-content",
+            this.currentValue.suffix,
+            `${idBase}-suffix`
         )
-        this.fields.suffix.init()
+
+        this.typeSwitch.innerElement
+            .querySelector("input.useprefix")
+            ?.addEventListener(
+                "change",
+                event => {
+                    const cb = event.currentTarget as HTMLInputElement
+                    this.currentValue.useprefix = cb.checked
+                },
+                {signal: this.formAbort?.signal}
+            )
     }
 
     drawOrganizationForm(): void {
-        this.fields = {}
-        this.typeSwitch.innerElement.innerHTML = `<div class='literal-text field-part field-part-single'></div>`
-        this.fields["literal"] = new LiteralFieldForm(
-            this.typeSwitch.innerElement.querySelector(
-                ".literal-text"
-            ) as HTMLElement,
-            this.currentValue.literal as unknown as Record<string, unknown>[],
-            gettext("Organization name")
+        this.typeSwitch.innerElement.innerHTML = `
+            <div class="bib-name-org-row">
+                <div class="bib-subfield bib-subfield-org fw-floating-field">
+                    <label>${escapeText(gettext("Organization name"))}</label>
+                    <div class="bib-subfield-content literal-text"></div>
+                </div>
+            </div>
+        `
+        this.mountLiteral(
+            "literal",
+            ".bib-subfield-org .bib-subfield-content",
+            this.currentValue.literal
         )
-        this.fields.literal.init()
     }
 
     get value(): NameDictObject | false {
@@ -150,7 +216,9 @@ export class NameFieldForm {
             }
             return returnObject
         } else {
-            const literalValue = this.fields.literal.value as NodeArray | false
+            const literalValue = this.fields.literal.value as
+                | NodeArray
+                | false
             if (!literalValue) {
                 return false
             }
@@ -162,5 +230,12 @@ export class NameFieldForm {
 
     check(): boolean {
         return true
+    }
+
+    destroy(): void {
+        this.formAbort?.abort()
+        Object.values(this.fields).forEach(field => field.destroy?.())
+        this.fields = {}
+        this.typeSwitch?.destroy()
     }
 }

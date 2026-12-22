@@ -181,6 +181,9 @@ msgstr "Yeni kaynağı kaydet"
 msgid "Register New Source"
 msgstr "Yeni Kaynak Kaydet"
 
+msgid "Remove"
+msgstr "Kaldır"
+
 msgid "Required Fields"
 msgstr "Zorunlu Alanlar"
 

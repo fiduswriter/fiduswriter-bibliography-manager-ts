@@ -181,6 +181,9 @@ msgstr "Enregistrer une nouvelle source"
 msgid "Register New Source"
 msgstr "Enregistrer une nouvelle source"
 
+msgid "Remove"
+msgstr "Retirer"
+
 msgid "Required Fields"
 msgstr "Champs obligatoires"
 

@@ -181,6 +181,9 @@ msgstr "تسجيل مصدر جديد"
 msgid "Register New Source"
 msgstr "تسجيل مصدر جديد"
 
+msgid "Remove"
+msgstr "إزالة"
+
 msgid "Required Fields"
 msgstr "الحقول المطلوبة"
 

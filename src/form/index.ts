@@ -309,14 +309,47 @@ export class BibEntryForm {
             this.currentValues.bib_type || null
         )
 
+        // Card-based group fields (Design 5 boards 22/24): name fields and
+        // list-vs-free-text switch fields sit in a light grey rounded card
+        // with a bold label on top-left, the icon-thumb switch below it and
+        // the input fields below the switch. Sub-inputs manage their own
+        // inner floating labels, so the card itself is not a
+        // .fw-floating-field (which would hide sub-field placeholders).
+        const CARD_GROUP_TYPES = ["l_name", "f_key", "l_key"]
+        if (CARD_GROUP_TYPES.includes(fieldType.type)) {
+            dom.insertAdjacentHTML(
+                "beforeend",
+                `<div class="bib-card-field ${fieldName} field-${fieldName}"><label class="bib-card-label">${escapeText(
+                    fieldTitleText
+                )}</label><div class="field-content"></div></div>`
+            )
+            const cardWrapper = dom.lastElementChild as HTMLElement
+            const cardFieldDOM = cardWrapper.querySelector(
+                ".field-content"
+            ) as HTMLElement
+            const CardFieldClass = FIELD_FORMS[fieldType.type]
+            if (CardFieldClass) {
+                const fieldHandler = new CardFieldClass(
+                    cardFieldDOM,
+                    this.currentValues.fields[fieldName],
+                    fieldType.type === "f_key" || fieldType.type === "l_key"
+                        ? fieldTitleText
+                        : undefined,
+                    fieldType
+                )
+                fieldHandler.init()
+                this.fields[fieldName] = fieldHandler
+            }
+            return
+        }
+
         // The floating label replaces the old InfoRow header: it rests
         // inside the field until the field is filled or focused. The field
         // itself renders into an inner content div — several field types
         // overwrite their container's innerHTML, which would destroy a
         // directly rendered label. Only true single-input fields get the
-        // inside-resting label; type switches (language/key) and list fields
-        // (authors, editors, keywords, ...) hold groups of controls, so
-        // their label stays on top.
+        // inside-resting label; list fields (keywords, pages, ...) hold
+        // groups of controls, so their label stays on top.
         const SINGLE_CONTROL_TYPES = [
             "f_date",
             "f_integer",

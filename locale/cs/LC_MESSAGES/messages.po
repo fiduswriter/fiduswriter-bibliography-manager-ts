@@ -181,6 +181,9 @@ msgstr "Zaregistrujte nový zdroj"
 msgid "Register New Source"
 msgstr "Zaregistrujte nový zdroj"
 
+msgid "Remove"
+msgstr "Odstranit"
+
 msgid "Required Fields"
 msgstr "Povinná pole"
 

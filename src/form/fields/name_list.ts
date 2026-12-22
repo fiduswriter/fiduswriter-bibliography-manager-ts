@@ -1,42 +1,32 @@
-import {InputList} from "fwtoolkit"
 import {NameFieldForm} from "./name.js"
+import {ItemListGroup} from "./item_list.js"
 import type {NameDictObject} from "../../types/biblio.js"
 
 export class NameListForm {
     dom: HTMLElement
-    fieldHandlers: WeakMap<HTMLElement, NameFieldForm>
-    inputList: InputList<unknown>
+    itemGroup: ItemListGroup<NameDictObject, NameFieldForm>
 
     constructor(dom: HTMLElement, initialValue: NameDictObject[] = []) {
         this.dom = dom
-        this.fieldHandlers = new WeakMap()
-        this.inputList = new InputList<unknown>({
+        this.itemGroup = new ItemListGroup<NameDictObject, NameFieldForm>({
             dom,
-            initialValues: initialValue as unknown[],
-            emptyValue: {} as NameDictObject as unknown,
-            renderItem: value => ({
-                html: `<div class="name-field"></div>`,
-                bind: el => {
-                    const fieldHandler = new NameFieldForm(
-                        el.firstElementChild as HTMLElement,
-                        value as NameDictObject
-                    )
-                    fieldHandler.init()
-                    this.fieldHandlers.set(el, fieldHandler)
-                }
-            }),
-            getValue: el => this.fieldHandlers.get(el)!.value
+            initialValues: initialValue,
+            emptyValue: () => ({}) as NameDictObject,
+            itemClass: "name-field",
+            createController: (mountEl, value) => {
+                const fieldHandler = new NameFieldForm(mountEl, value)
+                fieldHandler.init()
+                return fieldHandler
+            }
         })
     }
 
     init(): void {
-        // InputList is already rendered by the constructor.
+        // Items are rendered by the ItemListGroup constructor.
     }
 
     get value(): NameDictObject[] | false {
-        const formValue = this.inputList.values.filter(
-            value => value !== false
-        ) as NameDictObject[]
+        const formValue = this.itemGroup.values
         if (formValue.length === 0) {
             return false
         }
@@ -44,6 +34,10 @@ export class NameListForm {
     }
 
     check(): boolean {
-        return true
+        return this.itemGroup.check()
+    }
+
+    destroy(): void {
+        this.itemGroup.destroy()
     }
 }

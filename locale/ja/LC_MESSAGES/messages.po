@@ -181,6 +181,9 @@ msgstr "新しいソースを登録"
 msgid "Register New Source"
 msgstr "新しいソースを登録"
 
+msgid "Remove"
+msgstr "取り除く"
+
 msgid "Required Fields"
 msgstr "必須フィールド"
 

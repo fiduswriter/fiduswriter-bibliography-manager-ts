@@ -181,6 +181,9 @@ msgstr "Зарегистрировать новый источник"
 msgid "Register New Source"
 msgstr "Зарегистрировать новый источник"
 
+msgid "Remove"
+msgstr "Удалить"
+
 msgid "Required Fields"
 msgstr "Обязательные поля"
 

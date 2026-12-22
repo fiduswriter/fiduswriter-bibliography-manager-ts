@@ -181,6 +181,9 @@ msgstr "Registrer ny kilde"
 msgid "Register New Source"
 msgstr "Registrer ny kilde"
 
+msgid "Remove"
+msgstr "Fjerne"
+
 msgid "Required Fields"
 msgstr "Obligatoriske felter"
 

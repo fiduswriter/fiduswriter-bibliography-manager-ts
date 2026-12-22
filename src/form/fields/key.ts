@@ -1,27 +1,33 @@
-import {TypeSwitch} from "fwtoolkit"
+import {TypeSwitch, escapeText, initFloatingLabels} from "fwtoolkit"
 import {getBibOptionTitle} from "../strings.js"
 import {LiteralFieldForm} from "./literal.js"
 import type {BibFieldType} from "../../types/biblio.js"
+
+let keyFieldInstance = 0
 
 export class KeyFieldForm {
     currentValue: Record<string, unknown>
     dom: HTMLElement
     fieldType: BibFieldType | undefined
+    placeHolder: string | false
     predefined: boolean
     typeSwitch!: TypeSwitch
     fields: Record<string, LiteralFieldForm> = {}
+    private instanceId = ++keyFieldInstance
+    private formAbort: AbortController | null = null
 
     constructor(
         dom: HTMLElement,
         initialValue: unknown,
-        _unused?: unknown,
+        placeHolder: string | false = false,
         fieldType: BibFieldType | undefined = undefined
     ) {
         this.currentValue = {}
         this.dom = dom
         this.fieldType = fieldType
+        this.placeHolder = placeHolder
         // We set the mode based on the type of value
-        if (typeof initialValue === "object") {
+        if (typeof initialValue === "object" && initialValue !== null) {
             this.predefined = false
             this.currentValue["custom"] = initialValue
         } else {
@@ -30,13 +36,24 @@ export class KeyFieldForm {
         }
     }
 
+    private get fieldLabel(): string {
+        if (typeof this.placeHolder === "string" && this.placeHolder) {
+            return this.placeHolder
+        }
+        return this.predefined ? gettext("From list") : gettext("Custom")
+    }
+
     init(): void {
         this.typeSwitch = new TypeSwitch({
             dom: this.dom,
+            variant: "icon",
             label1: gettext("From list"),
             label2: gettext("Custom"),
+            icon1: "fa-solid fa-list",
+            icon2: "fa-solid fa-pen",
             initialMode: this.predefined ? 1 : 2,
-            disabled: this.fieldType?.strict,
+            // Keep bibliojson restrictions (e.g. langid strict=true stays on list).
+            disabled: Boolean(this.fieldType?.strict),
             beforeChange: () => {
                 const formValue = this.value
                 if (formValue) {
@@ -56,18 +73,31 @@ export class KeyFieldForm {
     }
 
     drawForm(): void {
+        this.formAbort?.abort()
+        this.formAbort = new AbortController()
+        this.fields = {}
         if (this.predefined) {
             this.drawSelectionListForm()
         } else {
             this.drawCustomInputForm()
         }
+        initFloatingLabels(this.dom)
     }
 
     drawSelectionListForm(): void {
+        const selectId = `bib-key-select-${this.instanceId}`
+        const labelText = escapeText(this.fieldLabel)
         this.typeSwitch.innerElement.innerHTML = `
-                <select class='key-selection'><option value=''></option></select>
-                <div class="fw-select-arrow fa fa-caret-down"></div>
-            `
+            <div class="bib-key-select-row">
+                <div class="bib-subfield bib-select-field key-selection-field fw-floating-field">
+                    <label for="${selectId}">${labelText}</label>
+                    <div class="bib-select-wrap">
+                        <select id="${selectId}" class="key-selection"><option value=""></option></select>
+                        <div class="fw-select-arrow fa fa-caret-down" aria-hidden="true"></div>
+                    </div>
+                </div>
+            </div>
+        `
         const selectEl = this.typeSwitch.innerElement.querySelector(
             ".key-selection"
         ) as HTMLSelectElement
@@ -76,14 +106,18 @@ export class KeyFieldForm {
             options.forEach(option => {
                 selectEl.insertAdjacentHTML(
                     "beforeend",
-                    `<option value="${option}">${getBibOptionTitle(option)}</option>`
+                    `<option value="${escapeText(String(option))}">${escapeText(
+                        String(getBibOptionTitle(String(option)))
+                    )}</option>`
                 )
             })
         } else if (options) {
             Object.keys(options).forEach(option => {
                 selectEl.insertAdjacentHTML(
                     "beforeend",
-                    `<option value="${option}">${getBibOptionTitle(option)}</option>`
+                    `<option value="${escapeText(option)}">${escapeText(
+                        String(getBibOptionTitle(option))
+                    )}</option>`
                 )
             })
         }
@@ -94,15 +128,29 @@ export class KeyFieldForm {
     }
 
     drawCustomInputForm(): void {
-        this.fields = {}
-        this.typeSwitch.innerElement.innerHTML = `<div class='custom-input field-part field-part-single'></div>`
-        this.fields["custom"] = new LiteralFieldForm(
-            this.typeSwitch.innerElement.querySelector(
-                ".custom-input"
-            ) as HTMLElement,
-            this.currentValue["custom"] as Record<string, unknown>[]
+        const inputId = `bib-key-custom-${this.instanceId}`
+        this.typeSwitch.innerElement.innerHTML = `
+            <div class="bib-key-custom-row">
+                <div class="bib-subfield bib-key-custom-field fw-floating-field">
+                    <label for="${inputId}">${escapeText(this.fieldLabel)}</label>
+                    <div class="bib-subfield-content custom-input"></div>
+                </div>
+            </div>
+        `
+        const mount = this.typeSwitch.innerElement.querySelector(
+            ".custom-input"
+        ) as HTMLElement
+        const field = new LiteralFieldForm(
+            mount,
+            this.currentValue["custom"] as Record<string, unknown>[],
+            false
         )
-        this.fields.custom.init()
+        field.init()
+        const pm = mount.querySelector(".ProseMirror") as HTMLElement | null
+        if (pm) {
+            pm.id = inputId
+        }
+        this.fields["custom"] = field
     }
 
     get value(): string | Record<string, unknown>[] | false {
@@ -111,14 +159,14 @@ export class KeyFieldForm {
                 ".key-selection"
             ) as HTMLSelectElement
             const selectionValue =
-                selectEl.options[selectEl.selectedIndex].value
+                selectEl.options[selectEl.selectedIndex]?.value ?? ""
             if (selectionValue === "") {
                 return false
             } else {
                 return selectionValue
             }
         } else {
-            if (!this.fields.custom.value) {
+            if (!this.fields.custom || !this.fields.custom.value) {
                 return false
             }
             return this.fields.custom.value
@@ -127,5 +175,12 @@ export class KeyFieldForm {
 
     check(): boolean {
         return true
+    }
+
+    destroy(): void {
+        this.formAbort?.abort()
+        Object.values(this.fields).forEach(field => field.destroy?.())
+        this.fields = {}
+        this.typeSwitch?.destroy()
     }
 }

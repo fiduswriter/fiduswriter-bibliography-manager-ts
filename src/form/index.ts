@@ -247,6 +247,7 @@ export class BibEntryForm {
                     if (!title) {
                         return
                     }
+                    const previousIds = new Set(this.bibDB.cats.map(cat => cat.id))
                     // save_category replaces the whole set: it deletes
                     // every category not in ids. Send the existing ones
                     // plus the new one (id 0 marks "create").
@@ -261,7 +262,30 @@ export class BibEntryForm {
                         })
                         .then(cats => {
                             newCategoryInput.value = ""
-                            this.renderCategories(cats)
+                            // Preserve categories already selected in the form
+                            // and immediately select the newly added category.
+                            const selected = this.catsForm
+                                ? this.catsForm.value
+                                : this.currentValues.cats
+                            const selectedIds = selected.map(id => Number(id))
+                            const newIds = cats
+                                .map(cat => cat.id)
+                                .filter(id => !previousIds.has(id))
+                            if (newIds.length === 0) {
+                                cats
+                                    .filter(
+                                        cat => cat.category_title === title
+                                    )
+                                    .forEach(cat => {
+                                        if (!newIds.includes(cat.id)) {
+                                            newIds.push(cat.id)
+                                        }
+                                    })
+                            }
+                            const nextSelected = Array.from(
+                                new Set([...selectedIds, ...newIds])
+                            )
+                            this.renderCategories(cats, nextSelected)
                         })
                         .catch(() =>
                             addAlert(
@@ -287,19 +311,23 @@ export class BibEntryForm {
 
     /**
      * (Re-)render the category checkable list with the given categories,
-     * keeping the current selection.
+     * keeping the current selection (or `selectedIds` if passed).
      */
-    renderCategories(cats: BibCategory[]): void {
+    renderCategories(
+        cats: BibCategory[],
+        selectedIds?: (string | number)[]
+    ): void {
         const catsField = document.getElementById("categories-field")
         if (!catsField) {
             return
         }
-        const selected = this.catsForm
-            ? this.catsForm.value
-            : this.currentValues.cats
+        const selected =
+            selectedIds ??
+            (this.catsForm ? this.catsForm.value : this.currentValues.cats)
         catsField.innerHTML = ""
         this.catsForm = new CatsForm(catsField, selected, cats)
         this.catsForm.init()
+        this.currentValues.cats = selected as number[]
     }
 
     addField(fieldName: string, dom: HTMLElement): void {

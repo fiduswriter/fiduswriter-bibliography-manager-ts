@@ -63,6 +63,7 @@ export class NameFieldForm {
     drawForm(): void {
         this.formAbort?.abort()
         this.formAbort = new AbortController()
+        Object.values(this.fields).forEach(field => field.destroy?.())
         this.fields = {}
         if (this.realPerson) {
             this.drawPersonForm()

@@ -247,35 +247,52 @@ describe("KeyFieldForm (From list / Custom switch)", () => {
         strict: false
     }
 
-    test("keeps strict langid restricted to list even on switch click", () => {
+    test("strict fields render no switcher at all and only allow list values", () => {
         const dom = document.createElement("div")
-        const form = new KeyFieldForm(dom, undefined, "Language", {
+        const form = new KeyFieldForm(dom, "de", "Language", {
             type: "f_key",
             strict: true,
             options: {de: "German", en: "English"}
         } as never)
         form.init()
 
-        const sw = dom.querySelector(".fw-type-switch") as HTMLButtonElement
-        expect(sw.classList.contains("fw-disabled")).toBe(true)
-        expect(sw.getAttribute("aria-label")).toBe("From list")
-        expect(dom.querySelector(".fw-icon-switch-thumb i")?.className).toContain(
-            "fa-list"
-        )
+        // No switcher / slider is rendered
+        expect(dom.querySelector(".fw-type-switch")).toBeNull()
+        expect(dom.querySelector(".fw-icon-switch-thumb")).toBeNull()
+        expect(form.typeSwitch).toBeNull()
 
-        sw.click()
-        expect(form.predefined).toBe(true)
-        expect(dom.querySelector("select.key-selection")).not.toBeNull()
-
-        // Select a language -> value returned
+        // Only the list select is shown
         const sel = dom.querySelector("select.key-selection") as HTMLSelectElement
-        sel.value = "de"
-        expect(form.value).toBe("de")
-
-        // Cannot switch to Custom
-        sw.click()
+        expect(sel).not.toBeNull()
         expect(form.predefined).toBe(true)
         expect(form.value).toBe("de")
+
+        // Select another language -> value comes from the select
+        sel.value = "en"
+        sel.dispatchEvent(new Event("change", {bubbles: true}))
+        expect(form.value).toBe("en")
+
+        // Calling drawForm or redraw still never renders a custom input
+        form.drawForm()
+        expect(form.predefined).toBe(true)
+        expect(dom.querySelector(".custom-input")).toBeNull()
+        expect(dom.querySelector("select.key-selection")).not.toBeNull()
+        expect(form.value).toBe("en")
+        form.destroy()
+    })
+
+    test("strict fields ignore custom object initial values and show list", () => {
+        const dom = document.createElement("div")
+        const form = new KeyFieldForm(dom, [{type: "text", text: "Custom"}], "Language", {
+            type: "f_key",
+            strict: true,
+            options: {de: "German", en: "English"}
+        } as never)
+        form.init()
+        expect(form.predefined).toBe(true)
+        expect(dom.querySelector(".fw-type-switch")).toBeNull()
+        expect(dom.querySelector("select.key-selection")).not.toBeNull()
+        expect(form.value).toBe(false)
         form.destroy()
     })
 

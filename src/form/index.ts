@@ -343,7 +343,7 @@ export class BibEntryForm {
         // the input fields below the switch. Sub-inputs manage their own
         // inner floating labels, so the card itself is not a
         // .fw-floating-field (which would hide sub-field placeholders).
-        const CARD_GROUP_TYPES = ["l_name", "f_key", "l_key"]
+        const CARD_GROUP_TYPES = ["l_name", "f_key", "l_key", "l_range"]
         if (CARD_GROUP_TYPES.includes(fieldType.type)) {
             dom.insertAdjacentHTML(
                 "beforeend",
@@ -360,7 +360,9 @@ export class BibEntryForm {
                 const fieldHandler = new CardFieldClass(
                     cardFieldDOM,
                     this.currentValues.fields[fieldName],
-                    fieldType.type === "f_key" || fieldType.type === "l_key"
+                    fieldType.type === "f_key" ||
+                        fieldType.type === "l_key" ||
+                        fieldType.type === "l_range"
                         ? fieldTitleText
                         : undefined,
                     fieldType

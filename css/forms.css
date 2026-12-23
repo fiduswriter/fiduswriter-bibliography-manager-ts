@@ -373,6 +373,22 @@
     max-width: 522px;
 }
 
+/* Range fields (Pages: Single value vs From/To Range). */
+.bib-range-single-row .bib-subfield {
+    width: 100%;
+}
+
+.bib-range-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.bib-range-fields .bib-subfield {
+    flex: 1 1 140px;
+    min-width: 0;
+}
+
 /* Select box (From list mode) styled as the same white rounded box. */
 .bib-key-select-row .bib-subfield {
     width: 100%;

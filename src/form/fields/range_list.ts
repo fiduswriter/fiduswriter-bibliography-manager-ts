@@ -1,42 +1,42 @@
-import {InputList} from "fwtoolkit"
 import {RangeFieldForm} from "./range.js"
+import {ItemListGroup} from "./item_list.js"
 import type {NodeArray, RangeArray} from "../../types/biblio.js"
 
 export class RangeListForm {
     dom: HTMLElement
-    fieldHandlers: WeakMap<HTMLElement, RangeFieldForm>
-    inputList: InputList<unknown>
+    placeHolder: string | false
+    itemGroup: ItemListGroup<RangeArray, RangeFieldForm>
 
-    constructor(dom: HTMLElement, initialValue: NodeArray[][] = [[]]) {
+    constructor(
+        dom: HTMLElement,
+        initialValue: NodeArray[][] = [[]],
+        placeHolder: string | false = false
+    ) {
         this.dom = dom
-        this.fieldHandlers = new WeakMap()
-        this.inputList = new InputList<unknown>({
+        this.placeHolder = placeHolder
+        this.itemGroup = new ItemListGroup<RangeArray, RangeFieldForm>({
             dom,
-            initialValues: initialValue as unknown[],
-            emptyValue: [],
-            renderItem: value => ({
-                html: `<div class="range-field"></div>`,
-                bind: el => {
-                    const fieldHandler = new RangeFieldForm(
-                        el.firstElementChild as HTMLElement,
-                        value as NodeArray[]
-                    )
-                    fieldHandler.init()
-                    this.fieldHandlers.set(el, fieldHandler)
-                }
-            }),
-            getValue: el => this.fieldHandlers.get(el)!.value
+            initialValues: initialValue as RangeArray[],
+            emptyValue: () => [[]],
+            itemClass: "range-field",
+            createController: (mountEl, value) => {
+                const fieldHandler = new RangeFieldForm(
+                    mountEl,
+                    value as NodeArray[],
+                    this.placeHolder
+                )
+                fieldHandler.init()
+                return fieldHandler
+            }
         })
     }
 
     init(): void {
-        // InputList is already rendered by the constructor.
+        // Items are rendered by the ItemListGroup constructor.
     }
 
     get value(): RangeArray[] | false {
-        const formValue = this.inputList.values.filter(
-            value => value !== false
-        ) as RangeArray[]
+        const formValue = this.itemGroup.values
         if (formValue.length === 0) {
             return false
         }
@@ -44,6 +44,10 @@ export class RangeListForm {
     }
 
     check(): boolean {
-        return true
+        return this.itemGroup.check()
+    }
+
+    destroy(): void {
+        this.itemGroup.destroy()
     }
 }

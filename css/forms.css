@@ -1,0 +1,450 @@
+/*
+ * Bibliography-manager-specific form overrides — load after
+ * fwtoolkit/css/forms.css.
+ */
+
+/* -----------------------------------------------------------------
+ * Upload image input
+ * ----------------------------------------------------------------- */
+#uploadimage input.entry-form,
+#uploadimage input.fw-input {
+    width: 486px;
+}
+
+/* -----------------------------------------------------------------
+ * Single-column floating-label layout (screen 22)
+ * ----------------------------------------------------------------- */
+.bib-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.bib-fields:empty {
+    display: none;
+}
+
+/* -----------------------------------------------------------------
+ * Bibliography entry field error state
+ * ----------------------------------------------------------------- */
+.fw-floating-field .fw-fomt-error input[type="text"],
+.fw-floating-field .fw-fomt-error input[type="number"],
+.fw-floating-field .fw-fomt-error .ProseMirror {
+    background-color: var(--input-error-background-color);
+}
+
+.fw-floating-field input[type="checkbox"] {
+    margin-top: 12px;
+}
+
+.fw-floating-field .selection-list {
+    position: relative;
+}
+
+.fw-floating-field .fw-type-switch-input-inner select {
+    width: 100%;
+}
+
+.fw-floating-field .fw-select-arrow {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    pointer-events: none;
+}
+
+/* The floating label already names the field. */
+.fw-floating-field .fw-token-input-label {
+    display: none;
+}
+
+/* List fields (authors, editors, keywords, ...) hold a group of sub-fields,
+   so their label always floats above instead of resting inside a single
+   input. The wrapper's top padding carries the label, so it pins to the
+   padding band rather than the field row. */
+.fw-floating-field.fw-label-top > label {
+    top: 2px;
+    font-size: var(--fw-font-size-xs);
+    font-weight: var(--fw-font-weight-normal);
+    color: var(--fw-text-muted);
+    background-color: var(--fw-surface);
+}
+
+/* The select arrow sits on the inline select inside a type switch, not at
+   the far edge of the full-width field wrapper. */
+.fw-floating-field .fw-type-switch-input-inner {
+    position: relative;
+}
+
+.fw-floating-field .fw-type-switch-input-inner .fw-select-arrow {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.fw-floating-field .fw-type-switch-input-inner select {
+    appearance: none;
+    padding-right: 28px;
+}
+
+/* The source-type select in the dialog header: shrink-wrap the container so
+   the caret stays on the select instead of landing past its right edge. */
+.bib-dialog-header .fw-select-container select {
+    width: auto;
+    min-width: 240px;
+    padding-right: 32px;
+}
+
+.bib-dialog-header .fw-select-container .fw-select-arrow {
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+}
+
+/* The visible box is the ProseMirror field itself now; the literal node is
+   plain content inside it (the rules in bibliography.css that paint
+   div.literal/pre.long-literal as the field box predate the floating-field
+   layout). */
+.fw-floating-field div.literal,
+.fw-floating-field pre.long-literal {
+    padding: 0;
+    min-height: 0;
+    background-color: transparent;
+    color: inherit;
+}
+
+#bib-dialog .fw-floating-field .ProseMirror-focused div.literal,
+#bib-dialog .fw-floating-field .ProseMirror-focused pre.long-literal {
+    background-color: transparent;
+}
+
+/* -----------------------------------------------------------------
+ * Design 5 group cards (boards 22/24): name fields and list-vs-free-text
+ * switch fields.
+ *
+ * Card anatomy (top to bottom, 22px horizontal padding):
+ *   1. Bold 14px role label on top-left
+ *   2. Icon-thumb switch on its own row (from fwtoolkit type_switch.css)
+ *   3. White rounded sub-input boxes with inner floating labels
+ *   4. Item action row with green `+` (and dark `-` when multiple items)
+ * ----------------------------------------------------------------- */
+.bib-card-field {
+    display: block;
+    box-sizing: border-box;
+    padding: 20px 22px 28px;
+    border-radius: 20px;
+    background-color: var(--fw-surface-2, #f0f0f0);
+}
+
+.bib-card-field > .bib-card-label {
+    position: static;
+    display: block;
+    margin: 0 0 13px 0;
+    padding: 0;
+    font-family: var(--fw-font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    color: #000000;
+    background-color: transparent;
+    transform: none;
+}
+
+/* Multiple values of the same role (e.g. several authors in one card). */
+.bib-item + .bib-item {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.bib-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 21px;
+}
+
+.bib-item-add,
+.bib-item-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.bib-item-add {
+    color: #50c95f;
+}
+
+.bib-item-remove {
+    color: #464646;
+}
+
+.bib-item-remove[hidden] {
+    display: none !important;
+}
+
+.bib-item-add:focus-visible,
+.bib-item-remove:focus-visible {
+    outline: 2px solid var(--fw-focus, #1b57ff);
+    outline-offset: 2px;
+}
+
+.bib-item-add:hover {
+    color: var(--fw-brand, #40b850);
+}
+
+.bib-item-remove:hover {
+    color: #222222;
+}
+
+/* Person fields row: Vorname / Präfix / Nachname / Suffix + Prefix used. */
+.bib-name-person-fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 13px;
+}
+
+.bib-name-person-fields .bib-subfield-given,
+.bib-name-person-fields .bib-subfield-family {
+    flex: 150 1 110px;
+    min-width: 0;
+}
+
+.bib-name-person-fields .bib-subfield-prefix,
+.bib-name-person-fields .bib-subfield-suffix {
+    flex: 90 1 90px;
+    min-width: 0;
+}
+
+.bib-name-useprefix {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 4px;
+    white-space: nowrap;
+}
+
+.bib-name-useprefix input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    flex: 0 0 15px;
+    accent-color: var(--fw-focus, #1b57ff);
+}
+
+.bib-name-useprefix label {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 19px;
+    color: #000000;
+    cursor: pointer;
+}
+
+/* Sub-input boxes (white cards with inner floating labels). */
+.bib-card-field .bib-subfield.fw-floating-field {
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    padding-top: 0;
+    margin: 0;
+}
+
+.bib-card-field .bib-subfield.fw-floating-field > label {
+    position: absolute;
+    top: 22px;
+    left: 22px;
+    right: 12px;
+    z-index: 1;
+    display: block;
+    margin: 0;
+    padding: 0;
+    font-family: var(--fw-font-sans);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 20px;
+    color: rgba(0, 0, 0, 0.5);
+    background-color: transparent;
+    pointer-events: none;
+    transform: none;
+    transition:
+        top 0.15s ease,
+        font-size 0.15s ease,
+        color 0.15s ease;
+}
+
+.bib-card-field .bib-subfield.fw-floating-field:focus-within > label,
+.bib-card-field .bib-subfield.fw-floating-field.fw-filled > label {
+    top: 7px;
+    font-size: 11px;
+    line-height: 14px;
+    color: rgba(0, 0, 0, 0.55);
+    background-color: transparent;
+}
+
+.bib-card-field .bib-subfield.fw-floating-field:focus-within > label {
+    color: var(--fw-accent-hover, #3269fd);
+}
+
+.bib-card-field .bib-subfield.fw-floating-field .ProseMirror {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 65px;
+    margin: 0;
+    padding: 22px 20px 10px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background-color: #ffffff;
+    color: var(--fw-text-primary, #222222);
+    font-size: 15px;
+    line-height: 20px;
+    transition: padding-top 0.15s ease;
+}
+
+.bib-card-field .bib-subfield.fw-floating-field:focus-within .ProseMirror {
+    border-color: transparent;
+}
+
+.bib-card-field .bib-subfield.fw-floating-field .ProseMirror:focus-visible {
+    outline: none;
+}
+
+.bib-card-field
+    .bib-subfield.fw-floating-field
+    .ProseMirror:not(:focus-visible) {
+    outline: none;
+}
+
+.bib-card-field
+    .bib-subfield.fw-floating-field:not(.fw-filled):not(:focus-within)
+    .ProseMirror {
+    padding-top: 22px;
+}
+
+.bib-card-field .bib-subfield.fw-floating-field.fw-filled .ProseMirror,
+.bib-card-field .bib-subfield.fw-floating-field:focus-within .ProseMirror {
+    padding-top: 30px;
+}
+
+/* Blue 2px bottom bar inside focused sub-box (board 24 Nachname). */
+.bib-card-field .bib-subfield.fw-floating-field::after {
+    content: "";
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--fw-accent-hover, #3269fd);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.bib-card-field .bib-subfield.fw-floating-field:focus-within::after {
+    opacity: 1;
+}
+
+.bib-card-field .bib-subfield .ProseMirror div.literal,
+#bib-dialog .bib-card-field .bib-subfield .ProseMirror div.literal,
+#bib-dialog .bib-card-field .bib-subfield .ProseMirror-focused div.literal {
+    padding: 0;
+    min-height: 0;
+    background-color: transparent;
+    color: inherit;
+}
+
+.bib-name-org-row .bib-subfield,
+.bib-key-custom-row .bib-subfield {
+    width: 100%;
+    max-width: 522px;
+}
+
+/* Range fields (Pages: Single value vs From/To Range). */
+.bib-range-single-row .bib-subfield {
+    width: 100%;
+}
+
+.bib-range-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.bib-range-fields .bib-subfield {
+    flex: 1 1 140px;
+    min-width: 0;
+}
+
+/* Select box (From list mode) styled as the same white rounded box. */
+.bib-key-select-row .bib-subfield {
+    width: 100%;
+    max-width: 522px;
+}
+
+.bib-card-field .bib-select-wrap {
+    position: relative;
+    width: 100%;
+}
+
+.bib-card-field .bib-subfield.fw-floating-field select.key-selection {
+    appearance: none;
+    -webkit-appearance: none;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    height: 65px;
+    min-height: 65px;
+    margin: 0;
+    padding: 20px 42px 20px 22px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background-color: #ffffff;
+    background-image: none;
+    color: #000000;
+    font-family: var(--fw-font-sans);
+    font-size: 15px;
+    line-height: 20px;
+    cursor: pointer;
+}
+
+.bib-card-field .bib-subfield.fw-floating-field select.key-selection:focus {
+    border-color: transparent;
+    outline: none;
+}
+
+.bib-card-field .bib-subfield.fw-floating-field select.key-selection {
+    padding-top: 29px;
+    padding-bottom: 11px;
+}
+
+.bib-card-field
+    .bib-subfield.fw-floating-field:not(.fw-filled):not(:focus-within)
+    select.key-selection {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.bib-card-field .bib-select-wrap > .fw-select-arrow {
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    margin: 0;
+    color: #000000;
+    font-size: 16px;
+    pointer-events: none;
+    transform: translateY(-50%);
+}
